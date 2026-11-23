@@ -28,3 +28,15 @@
 - English: https://vabeauty.studio/en/
 - German: https://vabeauty.studio/de/
 - Russian: https://vabeauty.studio/ru/
+
+## Service pages
+
+- Manicure: https://vabeauty.studio/en/manicure-palma/ (ES https://vabeauty.studio/manicura-palma/, UA https://vabeauty.studio/uk/manikiur-palma/, DE https://vabeauty.studio/de/manikuere-palma/, RU https://vabeauty.studio/ru/manikyur-palma/)
+- Pedicure (technical pedicure): https://vabeauty.studio/en/pedicure-palma/ (ES https://vabeauty.studio/pedicura-palma/, UA https://vabeauty.studio/uk/pedykiur-palma/, DE https://vabeauty.studio/de/pedikuere-palma/, RU https://vabeauty.studio/ru/pedikyur-palma/)
+- Nail extensions: https://vabeauty.studio/en/nail-extensions-palma/ (ES https://vabeauty.studio/extensiones-de-unas-palma/, UA https://vabeauty.studio/uk/naroshchuvannia-nihtiv-palma/, DE https://vabeauty.studio/de/nagelverlaengerung-palma/, RU https://vabeauty.studio/ru/narashchivanie-nogtey-palma/)
+
+## Frequently asked
+
+- Men's services: yes — manicure for men €40, pedicure for men €65.
+- Booking: online form, WhatsApp +34 684 301 949 or phone; closed on Sunday.
+- Nail extensions S/M/L €70/€75/€80; restoration of one nail from €10.
