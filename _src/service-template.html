@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{sp_title}}</title>
+  <meta name="description" content="{{sp_desc}}" />
+  <link rel="canonical" href="https://vabeauty.studio{{sp_path}}" />
+{{sp_alternates}}
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="VA Beauty Studio" />
+  <meta property="og:title" content="{{sp_title}}" />
+  <meta property="og:description" content="{{sp_desc}}" />
+  <meta property="og:url" content="https://vabeauty.studio{{sp_path}}" />
+  <meta property="og:image" content="https://vabeauty.studio/img/{{sp_img}}" />
+  <meta property="og:locale" content="{{og_locale}}" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": "https://vabeauty.studio{{sp_path}}#service",
+        "name": "{{sp_h1}}",
+        "serviceType": "{{sp_service_es}}",
+        "description": "{{sp_desc}}",
+        "url": "https://vabeauty.studio{{sp_path}}",
+        "image": "https://vabeauty.studio/img/{{sp_img}}",
+        "inLanguage": "{{lang}}",
+        "areaServed": { "@type": "City", "name": "Palma de Mallorca" },
+        "provider": {
+          "@type": "BeautySalon",
+          "@id": "https://vabeauty.studio/#salon",
+          "name": "VA Beauty Studio",
+          "telephone": "+34684301949",
+          "url": "https://vabeauty.studio/",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Carrer Albó 2, local 3",
+            "addressLocality": "Palma",
+            "addressRegion": "Illes Balears",
+            "postalCode": "07013",
+            "addressCountry": "ES"
+          }
+        },
+        "offers": { "@type": "Offer", "priceCurrency": "EUR", "price": {{sp_minprice}}, "priceSpecification": { "@type": "PriceSpecification", "minPrice": {{sp_minprice}}, "priceCurrency": "EUR" } }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "{{sp_home}}", "item": "https://vabeauty.studio{{path}}" },
+          { "@type": "ListItem", "position": 2, "name": "{{sp_h1}}", "item": "https://vabeauty.studio{{sp_path}}" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "{{sp_fq1}}", "acceptedAnswer": { "@type": "Answer", "text": "{{sp_fa1}}" } },
+          { "@type": "Question", "name": "{{sp_fq2}}", "acceptedAnswer": { "@type": "Answer", "text": "{{sp_fa2}}" } }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{path}}" aria-label="VA Beauty Studio">
+      <div class="logo" aria-hidden="true">VA</div>
+      <div class="brand-text"><div class="brand-title">BEAUTY STUDIO</div></div>
+    </a>
+    <details class="lang">
+      <summary aria-label="{{lang_label}}">{{lang_code}}</summary>
+      <nav class="lang-menu" aria-label="{{lang_label}}">
+{{sp_switcher}}
+      </nav>
+    </details>
+  </header>
+
+  <main class="page sp-page" id="top">
+    <nav class="sp-crumbs" aria-label="breadcrumb"><a href="{{path}}">{{sp_home}}</a> › <span>{{sp_h1}}</span></nav>
+
+    <section class="hero2">
+      <h1 class="hero2-title">{{sp_h1}}</h1>
+      <p class="hero2-sub">{{sp_intro}}</p>
+      <div class="hero2-cta">
+        <a class="hero2-btn hero2-btn--book" href="{{path}}?book={{sp_service_url}}">{{sp_book_online}}</a>
+        <a class="hero2-btn hero2-btn--wa" href="https://wa.me/34684301949" data-wa target="_blank" rel="noopener">
+          <img src="/img/whatsapp.png" width="22" height="22" alt="" aria-hidden="true"><span>WhatsApp</span>
+        </a>
+      </div>
+      <ul class="hero2-badges">
+        <li>🗣 {{hero_langs}}</li>
+        <li>🕙 {{hours_short}}</li>
+        <li>📍 Carrer Albó 2 · Palma</li>
+      </ul>
+    </section>
+
+    <section class="sp-body">
+      <img class="sp-img" src="/img/{{sp_img}}" width="600" height="600" decoding="async" alt="{{sp_h1}}">
+      <div class="sp-prices">
+        <h2>{{sp_prices}}</h2>
+        <div class="svc-price">{{sp_price}}</div>
+        <ul class="svc-list">{{sp_list}}</ul>
+        <a class="svc-book" href="{{path}}?book={{sp_service_url}}">{{book_this}}</a>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <h2 class="faq-title">{{faq_title}}</h2>
+      <details open><summary>{{sp_fq1}}</summary><p>{{sp_fa1}}</p></details>
+      <details><summary>{{sp_fq2}}</summary><p>{{sp_fa2}}</p></details>
+    </section>
+
+    <section class="sp-other">
+      <h2>{{sp_other}}</h2>
+      <ul>
+{{sp_links}}
+      </ul>
+    </section>
+
+    <section class="contact-strip" id="contact">
+      <div class="contact-inner">
+        <div class="contact-left">
+          <h2 class="contact-title">VA Beauty Studio</h2>
+          <div class="contact-text">
+            Carrer Albó 2, local 3, <br>
+            Ponent, 07013 Palma, <br>
+            Illes Balears<br>
+            <a class="contact-phone" href="tel:+34684301949">+34 684 301 949</a> ·
+            <a class="contact-phone contact-wa" href="https://wa.me/34684301949" data-wa target="_blank" rel="noopener">WhatsApp</a><br>
+            {{hours}}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <a href="/legal.html" rel="nofollow">{{legal_link}}</a>
+      <span>© VA Beauty Studio</span>
+    </footer>
+  </main>
+
+  <div class="bottom-bar">
+    <a class="bottom-btn bottom-btn--light" href="{{path}}?book={{sp_service_url}}">{{cta_book}}</a>
+    <a class="bottom-btn bottom-btn--wa" href="https://wa.me/34684301949" data-wa target="_blank" rel="noopener">
+      <img src="/img/whatsapp.png" width="22" height="22" alt="" aria-hidden="true"><span>WhatsApp</span>
+    </a>
+    <a class="bottom-btn bottom-btn--accent" href="tel:+34684301949">{{cta_call}}</a>
+  </div>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

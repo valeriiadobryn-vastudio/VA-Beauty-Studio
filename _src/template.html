@@ -43,14 +43,14 @@
       "addressCountry": "ES"
     },
     "geo": { "@type": "GeoCoordinates", "latitude": 39.579855, "longitude": 2.621608 },
-    "hasMap": "https://www.google.com/maps/search/?api=1&query=VA%20BEAUTY%20STUDIO%20Palma",
+    "hasMap": "https://maps.google.com/?cid=1932279916271104773",
     "openingHoursSpecification": [{
       "@type": "OpeningHoursSpecification",
       "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
       "opens": "10:00",
       "closes": "18:00"
     }],
-    "sameAs": ["https://www.instagram.com/va_beauty_studio__/"],
+    "sameAs": ["https://www.instagram.com/va_beauty_studio__/", "https://maps.google.com/?cid=1932279916271104773", "https://wa.me/34684301949"],
     "areaServed": { "@type": "City", "name": "Palma de Mallorca" },
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
@@ -155,6 +155,7 @@
                  <div class="svc-price">{{svc1_price}}</div>
                  <ul class="svc-list">{{svc1_list}}</ul>
                  <button class="svc-book" type="button" data-open-modal data-service="Manicura">{{book_this}}</button>
+                 <a class="svc-more" href="{{sp_link_manicure}}">{{sp_manicure_h1}} ›</a>
                </article>
                <article class="svc-card">
                  <img class="svc-img" src="/img/ai-pedicura.jpg" width="600" height="600" decoding="async" alt="{{svc2_title}}">
@@ -162,6 +163,7 @@
                  <div class="svc-price">{{svc2_price}}</div>
                  <ul class="svc-list">{{svc2_list}}</ul>
                  <button class="svc-book" type="button" data-open-modal data-service="Pedicura">{{book_this}}</button>
+                 <a class="svc-more" href="{{sp_link_pedicure}}">{{sp_pedicure_h1}} ›</a>
                </article>
                <article class="svc-card">
                  <img class="svc-img" src="/img/ai-unas.jpg" width="600" height="600" loading="lazy" decoding="async" alt="{{svc3_title}}">
@@ -169,6 +171,7 @@
                  <div class="svc-price">{{svc3_price}}</div>
                  <ul class="svc-list">{{svc3_list}}</ul>
                  <button class="svc-book" type="button" data-open-modal data-service="Extensión de Uñas">{{book_this}}</button>
+                 <a class="svc-more" href="{{sp_link_extensions}}">{{sp_extensions_h1}} ›</a>
                </article>
                <article class="svc-card">
                  <img class="svc-img" src="/img/ai-retirada.jpg" width="600" height="600" loading="lazy" decoding="async" alt="{{svc4_title}}">
@@ -265,6 +268,9 @@
       <details><summary>{{faq_q4}}</summary><p>{{faq_a4}}</p></details>
       <details><summary>{{faq_q5}}</summary><p>{{faq_a5}}</p></details>
       <details><summary>{{faq_q6}}</summary><p>{{faq_a6}}</p></details>
+      <details><summary>{{faq_q7}}</summary><p>{{faq_a7}}</p></details>
+      <details><summary>{{faq_q8}}</summary><p>{{faq_a8}}</p></details>
+      <details><summary>{{faq_q9}}</summary><p>{{faq_a9}}</p></details>
     </section>
     <script type="application/ld+json">
     {
@@ -277,7 +283,10 @@
         { "@type": "Question", "name": "{{faq_q3}}", "acceptedAnswer": { "@type": "Answer", "text": "{{faq_a3}}" } },
         { "@type": "Question", "name": "{{faq_q4}}", "acceptedAnswer": { "@type": "Answer", "text": "{{faq_a4}}" } },
         { "@type": "Question", "name": "{{faq_q5}}", "acceptedAnswer": { "@type": "Answer", "text": "{{faq_a5}}" } },
-        { "@type": "Question", "name": "{{faq_q6}}", "acceptedAnswer": { "@type": "Answer", "text": "{{faq_a6}}" } }
+        { "@type": "Question", "name": "{{faq_q6}}", "acceptedAnswer": { "@type": "Answer", "text": "{{faq_a6}}" } },
+        { "@type": "Question", "name": "{{faq_q7}}", "acceptedAnswer": { "@type": "Answer", "text": "{{faq_a7}}" } },
+        { "@type": "Question", "name": "{{faq_q8}}", "acceptedAnswer": { "@type": "Answer", "text": "{{faq_a8}}" } },
+        { "@type": "Question", "name": "{{faq_q9}}", "acceptedAnswer": { "@type": "Answer", "text": "{{faq_a9}}" } }
       ]
     }
     </script>

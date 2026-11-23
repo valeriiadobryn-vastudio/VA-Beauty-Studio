@@ -50,6 +50,7 @@ $config = Read-Text (Join-Path $src 'config.json') | ConvertFrom-Json
 $page   = Read-Text (Join-Path $src 'template.html')
 $thanks = Read-Text (Join-Path $src 'gracias-template.html')
 
+$allVars = @{}
 foreach ($lang in $langs) {
   $vars = @{}
   foreach ($p in $config.PSObject.Properties) { $vars[$p.Name] = $p.Value }
@@ -63,10 +64,53 @@ foreach ($lang in $langs) {
   $vars['path'] = if ($isMain) { '/' } else { "/$lang/" }
   $vars['redirect_script'] = if ($isMain) { $redirect } else { '' }
   $outDir = if ($isMain) { $root } else { Join-Path $root $lang }
+  foreach ($sid in 'manicure', 'pedicure', 'extensions') { $vars["sp_link_$sid"] = "$($vars['path'])$($vars["sp_$($sid)_slug"])/" }
 
   Write-Text (Join-Path $outDir 'index.html')   (Fill $page   $vars "$lang/index")
   Write-Text (Join-Path $outDir 'gracias.html') (Fill $thanks $vars "$lang/gracias")
   "built $($vars['path'])"
+  $allVars[$lang] = $vars
+}
+
+# Service pages: one page per main service in every language, e.g. /manicura-palma/ and /en/manicure-palma/
+$services = @(
+  @{ id='manicure';   n='1'; es='Manicura';          img='ai-manicura.jpg'; min=35; fq='faq_q5'; fa='faq_a5'; fq2='faq_q7'; fa2='faq_a7' },
+  @{ id='pedicure';   n='2'; es='Pedicura';          img='ai-pedicura.jpg'; min=55; fq='faq_q6'; fa='faq_a6'; fq2='faq_q7'; fa2='faq_a7' },
+  @{ id='extensions'; n='3'; es='Extensión de Uñas'; img='ai-unas.jpg';     min=70; fq='faq_q8'; fa='faq_a8'; fq2='faq_q9'; fa2='faq_a9' }
+)
+$langName = @{ uk='UA · Українська'; es='ES · Español'; en='EN · English'; de='DE · Deutsch'; ru='RU · Русский' }
+$svcTpl = Read-Text (Join-Path $src 'service-template.html')
+$svcUrls = New-Object System.Collections.Generic.List[object]
+function SvcPath($l, $id) { $s = $allVars[$l]["sp_$($id)_slug"]; if ($l -eq 'es') { "/$s/" } else { "/$l/$s/" } }
+foreach ($svc in $services) {
+  $id = $svc.id
+  $alts = ($langs | ForEach-Object { "  <link rel=`"alternate`" hreflang=`"$_`" href=`"https://vabeauty.studio$(SvcPath $_ $id)`" />" }) -join "`n"
+  $alts += "`n  <link rel=`"alternate`" hreflang=`"x-default`" href=`"https://vabeauty.studio$(SvcPath 'es' $id)`" />"
+  $svcUrls.Add(@{ id = $id }) | Out-Null
+  foreach ($lang in $langs) {
+    $v = $allVars[$lang].Clone()
+    $v['sp_path']        = SvcPath $lang $id
+    $v['sp_alternates']  = $alts
+    $v['sp_switcher']    = ($langs | ForEach-Object { "        <a href=`"$(SvcPath $_ $id)`" hreflang=`"$_`" lang=`"$_`" data-lang=`"$_`">$($langName[$_])</a>" }) -join "`n"
+    $v['sp_title']       = $v["sp_$($id)_title"]
+    $v['sp_desc']        = $v["sp_$($id)_desc"]
+    $v['sp_h1']          = $v["sp_$($id)_h1"]
+    $v['sp_intro']       = $v["sp_$($id)_intro"]
+    $v['sp_img']         = $svc.img
+    $v['sp_minprice']    = $svc.min
+    $v['sp_service_es']  = $svc.es
+    $v['sp_service_url'] = [uri]::EscapeDataString($svc.es)
+    $v['sp_price']       = $v["svc$($svc.n)_price"]
+    $v['sp_list']        = $v["svc$($svc.n)_list"]
+    $v['sp_fq1'] = $v[$svc.fq];  $v['sp_fa1'] = $v[$svc.fa]
+    $v['sp_fq2'] = $v[$svc.fq2]; $v['sp_fa2'] = $v[$svc.fa2]
+    $v['sp_links'] = (($services | Where-Object { $_.id -ne $id } | ForEach-Object {
+      "        <li><a href=`"$(SvcPath $lang $_.id)`">$($v["sp_$($_.id)_h1"])</a></li>" }) +
+      "        <li><a href=`"$($v['path'])#services`">$($v['services_heading'])</a></li>") -join "`n"
+    $out = Join-Path $root ($v['sp_path'].Trim('/') -replace '/', '\')
+    Write-Text (Join-Path $out 'index.html') (Fill $svcTpl $v "$lang/$id")
+  }
+  "built service pages: $id"
 }
 
 # Legal notice + privacy page (Spanish) from config.json owner details
@@ -87,6 +131,13 @@ $urls = ($langs | ForEach-Object {
   $u = if ($_ -eq 'es') { 'https://vabeauty.studio/' } else { "https://vabeauty.studio/$_/" }
   "  <url>`n    <loc>$u</loc>`n    <lastmod>$today</lastmod>`n$alt`n  </url>"
 }) -join "`n"
+foreach ($svc in $services) {
+  $sAlt = ($langs | ForEach-Object { "    <xhtml:link rel=`"alternate`" hreflang=`"$_`" href=`"https://vabeauty.studio$(SvcPath $_ $svc.id)`"/>" }) -join "`n"
+  $sAlt += "`n    <xhtml:link rel=`"alternate`" hreflang=`"x-default`" href=`"https://vabeauty.studio$(SvcPath 'es' $svc.id)`"/>"
+  foreach ($l in $langs) {
+    $urls += "`n  <url>`n    <loc>https://vabeauty.studio$(SvcPath $l $svc.id)</loc>`n    <lastmod>$today</lastmod>`n$sAlt`n  </url>"
+  }
+}
 Write-Text (Join-Path $root 'sitemap.xml') @"
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">

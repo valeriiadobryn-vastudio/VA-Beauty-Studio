@@ -359,3 +359,17 @@
     });
   });
 })();
+
+// ===== Links from service pages (/?book=Manicura): open the form with that service chosen =====
+(() => {
+  const form = document.getElementById("bookingForm");
+  const want = new URLSearchParams(location.search).get("book");
+  if (!form || !want) return;
+  const sel = form.querySelector('select[name="service"]');
+  if (sel && [...sel.options].some((o) => o.value === want)) {
+    sel.value = want;
+    sel.dispatchEvent(new Event("change"));
+  }
+  const btn = document.querySelector("[data-open-modal]");
+  if (btn) btn.click();
+})();

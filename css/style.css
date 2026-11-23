@@ -1361,3 +1361,16 @@ h2.contact-title{ margin:0 0 6px; line-height:1.3; }
 .mprivacy a{ color:#8a5a12 !important; }
 .mor{ color:#a8957a !important; }
 .mwhatsapp{ border-radius:14px; box-shadow:0 8px 18px rgba(37,211,102,.25); }
+
+/* ===== Service pages (/manicura-palma/ etc.) ===== */
+.sp-crumbs{max-width:960px;margin:14px auto 0;padding:0 16px;font-size:14px;opacity:.75}
+.sp-crumbs a{color:inherit}
+.sp-body{max-width:960px;margin:24px auto;padding:0 16px;display:grid;gap:24px;grid-template-columns:1fr}
+.sp-img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:18px}
+.sp-prices h2,.sp-other h2{font-family:Cinzel,serif;margin:0 0 10px}
+.sp-prices .svc-book{display:inline-block;margin-top:14px;text-decoration:none;text-align:center}
+.sp-other{max-width:960px;margin:24px auto;padding:0 16px}
+.sp-other ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.sp-other a{display:inline-block;padding:10px 16px;border:1px solid currentColor;border-radius:999px;color:inherit;text-decoration:none}
+.svc-more{display:block;margin-top:8px;font-size:14px;text-align:center;color:inherit;opacity:.8}
+@media (min-width:768px){.sp-body{grid-template-columns:1fr 1fr;align-items:start}}
