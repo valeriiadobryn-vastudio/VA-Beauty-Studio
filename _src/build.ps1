@@ -1,4 +1,4 @@
-# Builds the multilingual site from _src/template.html + _src/i18n/<lang>.json
+﻿# Builds the multilingual site from _src/template.html + _src/i18n/<lang>.json
 #   Spanish -> /index.html and /gracias.html   (main address, fallback language)
 #   uk, en, de, ru -> /<lang>/index.html and /<lang>/gracias.html
 # Run:  powershell -ExecutionPolicy Bypass -File _src\build.ps1
@@ -64,7 +64,7 @@ foreach ($lang in $langs) {
   $vars['path'] = if ($isMain) { '/' } else { "/$lang/" }
   $vars['redirect_script'] = if ($isMain) { $redirect } else { '' }
   $outDir = if ($isMain) { $root } else { Join-Path $root $lang }
-  foreach ($sid in 'manicure', 'pedicure', 'extensions') { $vars["sp_link_$sid"] = "$($vars['path'])$($vars["sp_$($sid)_slug"])/" }
+  foreach ($sid in 'manicure', 'pedicure', 'extensions', 'facial') { $vars["sp_link_$sid"] = "$($vars['path'])$($vars["sp_$($sid)_slug"])/" }
 
   Write-Text (Join-Path $outDir 'index.html')   (Fill $page   $vars "$lang/index")
   Write-Text (Join-Path $outDir 'gracias.html') (Fill $thanks $vars "$lang/gracias")
@@ -76,7 +76,8 @@ foreach ($lang in $langs) {
 $services = @(
   @{ id='manicure';   n='1'; es='Manicura';          img='ai-manicura.jpg'; min=35; fq='faq_q5'; fa='faq_a5'; fq2='faq_q7'; fa2='faq_a7' },
   @{ id='pedicure';   n='2'; es='Pedicura';          img='ai-pedicura.jpg'; min=55; fq='faq_q6'; fa='faq_a6'; fq2='faq_q7'; fa2='faq_a7' },
-  @{ id='extensions'; n='3'; es='Extensión de Uñas'; img='ai-unas.jpg';     min=70; fq='faq_q8'; fa='faq_a8'; fq2='faq_q9'; fa2='faq_a9' }
+  @{ id='extensions'; n='3'; es='Extensión de Uñas'; img='ai-unas.jpg';     min=70; fq='faq_q8'; fa='faq_a8'; fq2='faq_q9'; fa2='faq_a9' },
+  @{ id='facial';     n='7'; es='Tratamientos faciales'; book=''; img='limpieza.jpg'; min=55; fq='sp_facial_fq'; fa='sp_facial_fa'; fq2='faq_q9'; fa2='faq_a9'; multi=@('7','6','8','5') }
 )
 $langName = @{ uk='UA · Українська'; es='ES · Español'; en='EN · English'; de='DE · Deutsch'; ru='RU · Русский' }
 $svcTpl = Read-Text (Join-Path $src 'service-template.html')
@@ -99,9 +100,9 @@ foreach ($svc in $services) {
     $v['sp_img']         = $svc.img
     $v['sp_minprice']    = $svc.min
     $v['sp_service_es']  = $svc.es
-    $v['sp_service_url'] = [uri]::EscapeDataString($svc.es)
+    $v['sp_service_url'] = if ($svc.ContainsKey('book')) { $svc.book } else { [uri]::EscapeDataString($svc.es) }
     $v['sp_price']       = $v["svc$($svc.n)_price"]
-    $v['sp_list']        = $v["svc$($svc.n)_list"]
+    $v['sp_list']        = if ($svc.multi) { ($svc.multi | ForEach-Object { "<li><b>$($v["svc$($_)_title"])</b> · $($v["svc$($_)_price"])<ul>$($v["svc$($_)_list"])</ul></li>" }) -join '' } else { $v["svc$($svc.n)_list"] }
     $v['sp_fq1'] = $v[$svc.fq];  $v['sp_fa1'] = $v[$svc.fa]
     $v['sp_fq2'] = $v[$svc.fq2]; $v['sp_fa2'] = $v[$svc.fa2]
     $v['sp_links'] = (($services | Where-Object { $_.id -ne $id } | ForEach-Object {

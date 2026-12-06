@@ -19,6 +19,10 @@
   <meta property="og:url" content="https://vabeauty.studio/en/" />
   <meta property="og:image" content="https://vabeauty.studio/img/ai-manicura.jpg" />
   <meta property="og:locale" content="en_GB" />
+  <meta property="og:image:width" content="700" />
+  <meta property="og:image:height" content="700" />
+  <meta property="og:image:alt" content="VA Beauty Studio · Palma" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <script type="application/ld+json">
   {
@@ -67,8 +71,13 @@
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Renovación de la piel (peelings)" }, "priceSpecification": { "@type": "PriceSpecification", "minPrice": 80, "priceCurrency": "EUR" } }
       ]
     },
-    "availableLanguage": ["uk", "es", "en", "de", "ru"]
+    "availableLanguage": ["uk", "es", "en", "de", "ru"],
+    "founder": { "@type": "Person", "name": "Valeriia Dobryn" },
+    "potentialAction": { "@type": "ReserveAction", "target": { "@type": "EntryPoint", "urlTemplate": "https://wa.me/34684301949", "actionPlatform": ["https://schema.org/DesktopWebPlatform", "https://schema.org/MobileWebPlatform"] } }
   }
+  </script>
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "WebSite", "@id": "https://vabeauty.studio/#website", "name": "VA Beauty Studio", "url": "https://vabeauty.studio/", "inLanguage": ["uk", "es", "en", "de", "ru"], "publisher": { "@id": "https://vabeauty.studio/#salon" } }
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -130,7 +139,7 @@
       <div class="hero2-cta">
         <button class="hero2-btn hero2-btn--book" type="button" data-open-modal>BOOK NOW</button>
         <a class="hero2-btn hero2-btn--wa" href="https://wa.me/34684301949" data-wa target="_blank" rel="noopener">
-          <img src="/img/whatsapp.png" width="22" height="22" alt="" aria-hidden="true"><span>WhatsApp</span>
+          <img src="/img/whatsapp-64.png" width="22" height="22" alt="" aria-hidden="true"><span>WhatsApp</span>
         </a>
       </div>
       <ul class="hero2-badges">
@@ -193,6 +202,7 @@
                  <div class="svc-price">from €85</div>
                  <ul class="svc-list"><li>Microneedling (Dermapen)</li><li>Microcurrent</li><li>Carboxytherapy</li></ul>
                  <button class="svc-book" type="button" data-open-modal data-service="Lifting &amp; Rejuvenecimiento">Book this</button>
+                 <a class="svc-more" href="/en/facial-treatments-palma/">Facial treatments in Palma ›</a>
                </article>
                <article class="svc-card">
                  <img class="svc-img" src="/img/hidratacion.jpg" width="600" height="600" loading="lazy" decoding="async" alt="Hydration &amp; Glow">
@@ -200,6 +210,7 @@
                  <div class="svc-price">from €65</div>
                  <ul class="svc-list"><li>Needle-free mesotherapy</li><li>Personalised facial programmes</li></ul>
                  <button class="svc-book" type="button" data-open-modal data-service="Hidratación &amp; Glow">Book this</button>
+                 <a class="svc-more" href="/en/facial-treatments-palma/">Facial treatments in Palma ›</a>
                </article>
                <article class="svc-card">
                  <img class="svc-img" src="/img/limpieza.jpg" width="600" height="600" loading="lazy" decoding="async" alt="Cleansing &amp; Balance">
@@ -207,6 +218,7 @@
                  <div class="svc-price">from €55</div>
                  <ul class="svc-list"><li>Hydrofacial</li><li>Combined facial cleansing</li><li>Ultrasonic peel</li></ul>
                  <button class="svc-book" type="button" data-open-modal data-service="Limpieza &amp; Equilibrio">Book this</button>
+                 <a class="svc-more" href="/en/facial-treatments-palma/">Facial treatments in Palma ›</a>
                </article>
                <article class="svc-card">
                  <img class="svc-img" src="/img/laser.jpg" width="600" height="600" loading="lazy" decoding="async" alt="Skin renewal">
@@ -214,6 +226,7 @@
                  <div class="svc-price">from €80</div>
                  <ul class="svc-list"><li>Chemical peels</li><li>Enzyme peels</li><li>Glow peels</li><li>Micro-exfoliation</li></ul>
                  <button class="svc-book" type="button" data-open-modal data-service="Renovación de la piel">Book this</button>
+                 <a class="svc-more" href="/en/facial-treatments-palma/">Facial treatments in Palma ›</a>
                </article>
              </div>
            </div>
@@ -345,7 +358,7 @@
   <div class="bottom-bar">
     <button class="bottom-btn bottom-btn--light" type="button" data-open-modal>BOOK NOW</button>
     <a class="bottom-btn bottom-btn--wa" href="https://wa.me/34684301949" data-wa target="_blank" rel="noopener">
-      <img src="/img/whatsapp.png" width="22" height="22" alt="" aria-hidden="true"><span>WhatsApp</span>
+      <img src="/img/whatsapp-64.png" width="22" height="22" alt="" aria-hidden="true"><span>WhatsApp</span>
     </a>
     <a class="bottom-btn bottom-btn--accent" href="tel:+34684301949">CALL</a>
   </div>
@@ -451,7 +464,7 @@
         <p class="mstatus" id="formStatus" aria-live="polite"></p>
         <p class="mor">or</p>
         <button class="mwhatsapp" type="button" id="waBook">
-          <img src="/img/whatsapp.png" width="24" height="24" alt="" aria-hidden="true">
+          <img src="/img/whatsapp-64.png" width="24" height="24" alt="" aria-hidden="true">
           <span>Book via WhatsApp</span>
         </button>
       </form>
