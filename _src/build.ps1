@@ -76,7 +76,7 @@ foreach ($lang in $langs) {
 $services = @(
   @{ id='manicure';   n='1'; es='Manicura';          img='ai-manicura.jpg'; min=35; fq='faq_q5'; fa='faq_a5'; fq2='faq_q7'; fa2='faq_a7' },
   @{ id='pedicure';   n='2'; es='Pedicura';          img='ai-pedicura.jpg'; min=55; fq='faq_q6'; fa='faq_a6'; fq2='faq_q7'; fa2='faq_a7' },
-  @{ id='extensions'; n='3'; es='Extensión de Uñas'; img='ai-unas.jpg';     min=70; fq='faq_q8'; fa='faq_a8'; fq2='faq_q9'; fa2='faq_a9' },
+  @{ id='extensions'; n='3'; es='Extensión de Uñas'; img='work-unas-rojas.jpg';     min=70; fq='faq_q8'; fa='faq_a8'; fq2='faq_q9'; fa2='faq_a9' },
   @{ id='facial';     n='7'; es='Tratamientos faciales'; book=''; img='limpieza.jpg'; min=55; fq='sp_facial_fq'; fa='sp_facial_fa'; fq2='faq_q9'; fa2='faq_a9'; multi=@('7','6','8','5') }
 )
 $langName = @{ uk='UA · Українська'; es='ES · Español'; en='EN · English'; de='DE · Deutsch'; ru='RU · Русский' }
