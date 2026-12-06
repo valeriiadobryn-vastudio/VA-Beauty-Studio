@@ -1389,3 +1389,6 @@ h2.contact-title{ margin:0 0 6px; line-height:1.3; }
   box-shadow:0 10px 26px rgba(0,0,0,.16);
 }
 @media (min-width: 900px){ .hero2-photo{ max-width:560px; margin-top:20px; } }
+/* Hero photo: whole picture, no cropping or zoom */
+.hero2-photo{ aspect-ratio:16/9; object-fit:contain; object-position:center; max-width:560px; background:#f3ece0; }
+@media (min-width: 900px){ .hero2-photo{ max-width:720px; } }
