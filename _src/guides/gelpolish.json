@@ -1,0 +1,29 @@
+{
+  "img": "work-unas-rojas.jpg",
+  "service": "manicure",
+  "date": "2026-12-07",
+  "es": {
+    "slug": "semipermanente-o-esmalte-tradicional",
+    "title": "Semipermanente o esmalte tradicional: diferencias | VA Beauty Studio",
+    "desc": "Esmalte semipermanente o tradicional: cuánto dura cada uno, cómo se seca, cómo se retira y cuál elegir. Con precios de manicura en Palma.",
+    "h1": "Semipermanente o esmalte tradicional: ¿cuál elegir?",
+    "lead": "Las dos opciones dejan unas uñas bonitas, pero se diferencian en duración, secado y retirada. Aquí tienes una comparación clara para decidir.",
+    "body": "<h2>Esmalte tradicional</h2><p>Es el esmalte clásico. Se seca al aire, por lo que conviene tener cuidado durante la primera hora. Suele durar unos días, según el ritmo de tus manos. Se quita en casa con quitaesmalte y es perfecto si te gusta cambiar de color a menudo.</p><h2>Esmalte semipermanente</h2><p>El semipermanente (gel polish) se cura con lámpara, así que sales del salón con las uñas completamente secas. Mantiene el brillo y el color durante unas 2–3 semanas sin desconcharse. Para retirarlo sin dañar la uña es mejor hacerlo en el salón.</p><h2>Comparación rápida</h2><ul><li><b>Duración:</b> tradicional, unos días; semipermanente, unas 2–3 semanas.</li><li><b>Secado:</b> tradicional, al aire; semipermanente, inmediato con lámpara.</li><li><b>Retirada:</b> tradicional, en casa; semipermanente, mejor en el salón.</li><li><b>Ideal para:</b> tradicional, si cambias de color a menudo; semipermanente, para vacaciones, viajes o un ritmo ocupado.</li></ul><h2>¿Y si mis uñas son débiles?</h2><p>Si tus uñas se rompen o se doblan, el refuerzo de gel ayuda a que crezcan más fuertes. Si quieres más longitud, la opción es la <a href=\"{{ext_link}}\">extensión de uñas</a>.</p><h2>Precios en VA Beauty Studio</h2><p>Manicura con esmalte tradicional: transparente 40 €, color 45 €. Con semipermanente: 60 €. Refuerzo de gel S / M / L: 65 / 70 / 75 €. Más detalles en la página de <a href=\"{{svc_link}}\">manicura en Palma</a>.</p>",
+    "faq": [
+      ["¿Cuánto dura el esmalte semipermanente?", "Normalmente unas 2–3 semanas sin desconcharse, según el cuidado y el ritmo de tus manos."],
+      ["¿Cuánto cuesta una manicura semipermanente en Palma?", "En VA Beauty Studio, la manicura con esmalte semipermanente cuesta 60 €."]
+    ]
+  },
+  "en": {
+    "slug": "gel-polish-or-regular-polish",
+    "title": "Gel polish or regular polish: the differences | VA Beauty Studio",
+    "desc": "Gel polish or regular polish: how long each lasts, how it dries, how it is removed and which to choose. With manicure prices in Palma.",
+    "h1": "Gel polish or regular polish: which to choose?",
+    "lead": "Both give you beautiful nails, but they differ in how long they last, how they dry and how they come off. Here is a clear comparison to help you decide.",
+    "body": "<h2>Regular polish</h2><p>This is classic nail polish. It air-dries, so you need to be careful for the first hour. It usually lasts a few days, depending on how much you use your hands. You can remove it at home with polish remover, which makes it perfect if you like changing colour often.</p><h2>Gel polish</h2><p>Gel polish is cured under a lamp, so you leave the salon with completely dry nails. It keeps its shine and colour for about 2–3 weeks without chipping. To remove it without damaging the nail, it is best done at the salon.</p><h2>Quick comparison</h2><ul><li><b>Lasts:</b> regular, a few days; gel polish, about 2–3 weeks.</li><li><b>Drying:</b> regular, air-dry; gel polish, instant under a lamp.</li><li><b>Removal:</b> regular, at home; gel polish, best at the salon.</li><li><b>Best for:</b> regular, if you change colour often; gel polish, for holidays, travel or a busy routine.</li></ul><h2>What if my nails are weak?</h2><p>If your nails break or bend, gel strengthening helps them grow stronger. If you want more length, choose <a href=\"{{ext_link}}\">nail extensions</a>.</p><h2>Prices at VA Beauty Studio</h2><p>Manicure with regular polish: clear €40, colour €45. With gel polish: €60. Gel strengthening S / M / L: €65 / €70 / €75. More on our <a href=\"{{svc_link}}\">manicure in Palma</a> page.</p>",
+    "faq": [
+      ["How long does gel polish last?", "Usually about 2–3 weeks without chipping, depending on care and how much you use your hands."],
+      ["How much is a gel polish manicure in Palma?", "At VA Beauty Studio a manicure with gel polish costs €60."]
+    ]
+  }
+}

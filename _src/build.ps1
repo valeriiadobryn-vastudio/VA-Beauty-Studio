@@ -65,6 +65,7 @@ foreach ($lang in $langs) {
   $vars['redirect_script'] = if ($isMain) { $redirect } else { '' }
   $outDir = if ($isMain) { $root } else { Join-Path $root $lang }
   foreach ($sid in 'manicure', 'pedicure', 'extensions', 'facial') { $vars["sp_link_$sid"] = "$($vars['path'])$($vars["sp_$($sid)_slug"])/" }
+  $vars['guides_footer'] = switch ($lang) { 'es' { '<a href="/guias/">Guías de belleza</a>' } 'en' { '<a href="/en/guides/">Beauty guides</a>' } default { '' } }
 
   Write-Text (Join-Path $outDir 'index.html')   (Fill $page   $vars "$lang/index")
   Write-Text (Join-Path $outDir 'gracias.html') (Fill $thanks $vars "$lang/gracias")
@@ -107,12 +108,87 @@ foreach ($svc in $services) {
     $v['sp_fq2'] = $v[$svc.fq2]; $v['sp_fa2'] = $v[$svc.fa2]
     $v['sp_links'] = (($services | Where-Object { $_.id -ne $id } | ForEach-Object {
       "        <li><a href=`"$(SvcPath $lang $_.id)`">$($v["sp_$($_.id)_h1"])</a></li>" }) +
-      "        <li><a href=`"$($v['path'])#services`">$($v['services_heading'])</a></li>") -join "`n"
+      "        <li><a href=`"$($v['path'])#services`">$($v['services_heading'])</a></li>" + $(if ($lang -eq 'es') { "`n        <li><a href=`"/guias/`">Guías de belleza</a></li>" } elseif ($lang -eq 'en') { "`n        <li><a href=`"/en/guides/`">Beauty guides</a></li>" } else { '' })) -join "`n"
     $out = Join-Path $root ($v['sp_path'].Trim('/') -replace '/', '\')
     Write-Text (Join-Path $out 'index.html') (Fill $svcTpl $v "$lang/$id")
   }
   "built service pages: $id"
 }
+
+# Guides (articles), Spanish and English: /guias/<slug>/ and /en/guides/<slug>/
+$gLangs = @('es', 'en')
+$gText = @{
+  es = @{ guides='Guías'; more='Más guías'; h1='Guías de belleza'; read='Leer la guía';
+          lead='Respuestas claras sobre uñas, pedicura y cuidado facial, de nuestro salón en Palma.';
+          title='Guías de belleza: uñas, pedicura y cuidado facial | VA Beauty Studio';
+          desc='Guías de VA Beauty Studio en Palma: pedicura técnica, esmalte semipermanente, Hydrofacial y cuidado masculino. Con precios.' }
+  en = @{ guides='Guides'; more='More guides'; h1='Beauty guides'; read='Read the guide';
+          lead='Clear answers about nails, pedicures and facial care, from our salon in Palma.';
+          title='Beauty guides: nails, pedicure and facial care | VA Beauty Studio';
+          desc='Guides by VA Beauty Studio in Palma: machine pedicure, gel polish, Hydrofacial and men''s grooming. With prices.' }
+}
+function GIndex($l) { if ($l -eq 'es') { '/guias/' } else { '/en/guides/' } }
+function GPath($l, $slug) { "$(GIndex $l)$slug/" }
+$guides = Get-ChildItem (Join-Path $src 'guides') -Filter *.json | Sort-Object Name | ForEach-Object { @{ id = $_.BaseName; d = (Read-Text $_.FullName | ConvertFrom-Json) } }
+$gTpl = Read-Text (Join-Path $src 'guide-template.html')
+$gUrls = New-Object System.Collections.Generic.List[object]
+function Esc($s) { [Net.WebUtility]::HtmlEncode($s) }
+function GSwitch($paths) {
+  ($langs | ForEach-Object { $h = if ($paths.ContainsKey($_)) { $paths[$_] } else { $allVars[$_]['path'] }; "        <a href=`"$h`" hreflang=`"$_`" lang=`"$_`" data-lang=`"$_`">$($langName[$_])</a>" }) -join "`n"
+}
+function GAlts($paths) {
+  $a = ($paths.Keys | Sort-Object | ForEach-Object { "  <link rel=`"alternate`" hreflang=`"$_`" href=`"https://vabeauty.studio$($paths[$_])`" />" }) -join "`n"
+  $a + "`n  <link rel=`"alternate`" hreflang=`"x-default`" href=`"https://vabeauty.studio$($paths['es'])`" />"
+}
+foreach ($g in $guides) {
+  $paths = @{}; foreach ($l in $gLangs) { $paths[$l] = GPath $l $g.d.$l.slug }
+  $gUrls.Add($paths) | Out-Null
+  foreach ($l in $gLangs) {
+    $t = $g.d.$l; $v = $allVars[$l].Clone(); $tx = $gText[$l]
+    $svcLink = SvcPath $l $g.d.service
+    $body = $t.body -replace '\{\{svc_link\}\}', $svcLink -replace '\{\{ext_link\}\}', (SvcPath $l 'extensions') -replace '\{\{link_manicure\}\}', (SvcPath $l 'manicure') -replace '\{\{guide_pedicure\}\}', (GPath $l ($guides | Where-Object { $_.id -eq 'pedicure' }).d.$l.slug)
+    $faqHtml = ($t.faq | ForEach-Object { "<details><summary>$(Esc $_[0])</summary><p>$(Esc $_[1])</p></details>" }) -join "`n"
+    $ld = [ordered]@{ '@context'='https://schema.org'; '@graph'=@(
+      [ordered]@{ '@type'='Article'; headline=$t.h1; description=$t.desc; inLanguage=$l; datePublished=$g.d.date; dateModified=$g.d.date
+        image="https://vabeauty.studio/img/$($g.d.img)"; mainEntityOfPage="https://vabeauty.studio$($paths[$l])"
+        author=[ordered]@{ '@type'='Organization'; name='VA Beauty Studio'; url='https://vabeauty.studio/' }
+        publisher=[ordered]@{ '@id'='https://vabeauty.studio/#salon' } },
+      [ordered]@{ '@type'='FAQPage'; mainEntity=@($t.faq | ForEach-Object { [ordered]@{ '@type'='Question'; name=$_[0]; acceptedAnswer=[ordered]@{ '@type'='Answer'; text=$_[1] } } }) },
+      [ordered]@{ '@type'='BreadcrumbList'; itemListElement=@(
+        [ordered]@{ '@type'='ListItem'; position=1; name=$v['sp_home']; item="https://vabeauty.studio$($v['path'])" },
+        [ordered]@{ '@type'='ListItem'; position=2; name=$tx.guides; item="https://vabeauty.studio$(GIndex $l)" },
+        [ordered]@{ '@type'='ListItem'; position=3; name=$t.h1; item="https://vabeauty.studio$($paths[$l])" }) }
+    ) }
+    $others = ($guides | Where-Object { $_.id -ne $g.id } | ForEach-Object { "        <li><a href=`"$(GPath $l $_.d.$l.slug)`">$(Esc $_.d.$l.h1)</a></li>" }) -join "`n"
+    $v['g_title'] = Esc $t.title; $v['g_desc'] = Esc $t.desc; $v['g_h1'] = Esc $t.h1; $v['g_lead'] = Esc $t.lead
+    $v['g_path'] = $paths[$l]; $v['g_img'] = $g.d.img; $v['g_ogtype'] = 'article'
+    $v['g_alternates'] = GAlts $paths; $v['g_switcher'] = GSwitch $paths
+    $v['g_ld'] = ($ld | ConvertTo-Json -Depth 8)
+    $v['g_index'] = GIndex $l; $v['g_guides'] = $tx.guides; $v['g_crumb'] = " › <span>$(Esc $t.h1)</span>"
+    $v['g_main'] = "      <img class=`"guide-img`" src=`"/img/$($g.d.img)`" width=`"700`" height=`"700`" decoding=`"async`" alt=`"$(Esc $t.h1)`">`n      <div class=`"guide-body`">$body</div>`n      <section class=`"faq guide-faq`"><h2 class=`"faq-title`">$($v['faq_title'])</h2>`n$faqHtml`n      </section>"
+    $v['g_more'] = "    <section class=`"sp-other`">`n      <h2>$($tx.more)</h2>`n      <ul>`n$others`n      </ul>`n    </section>"
+    Write-Text (Join-Path $root (($paths[$l].Trim('/') -replace '/', '\') + '\index.html')) (Fill $gTpl $v "$l/guide/$($g.id)")
+  }
+  "built guide: $($g.id)"
+}
+# Guides index page per language
+$gIdx = @{}; foreach ($l in $gLangs) { $gIdx[$l] = GIndex $l }
+foreach ($l in $gLangs) {
+  $v = $allVars[$l].Clone(); $tx = $gText[$l]
+  $cards = ($guides | ForEach-Object { $t = $_.d.$l; "        <li class=`"guide-card`"><a href=`"$(GPath $l $t.slug)`"><img src=`"/img/$($_.d.img)`" width=`"700`" height=`"700`" loading=`"lazy`" decoding=`"async`" alt=`"`"><b>$(Esc $t.h1)</b><span>$(Esc $t.lead)</span><em>$($tx.read) ›</em></a></li>" }) -join "`n"
+  $ld = [ordered]@{ '@context'='https://schema.org'; '@type'='CollectionPage'; name=$tx.h1; description=$tx.desc; inLanguage=$l; url="https://vabeauty.studio$(GIndex $l)"
+    hasPart=@($guides | ForEach-Object { [ordered]@{ '@type'='Article'; headline=$_.d.$l.h1; url="https://vabeauty.studio$(GPath $l $_.d.$l.slug)" } }) }
+  $v['g_title'] = Esc $tx.title; $v['g_desc'] = Esc $tx.desc; $v['g_h1'] = Esc $tx.h1; $v['g_lead'] = Esc $tx.lead
+  $v['g_path'] = GIndex $l; $v['g_img'] = 'work-unas-rojas.jpg'; $v['g_ogtype'] = 'website'
+  $v['g_alternates'] = GAlts $gIdx; $v['g_switcher'] = GSwitch $gIdx
+  $v['g_ld'] = ($ld | ConvertTo-Json -Depth 6)
+  $v['g_index'] = GIndex $l; $v['g_guides'] = $tx.guides; $v['g_crumb'] = ''
+  $v['g_main'] = "      <ul class=`"guide-list`">`n$cards`n      </ul>"
+  $v['g_more'] = ''
+  Write-Text (Join-Path $root (((GIndex $l).Trim('/') -replace '/', '\') + '\index.html')) (Fill $gTpl $v "$l/guides")
+}
+$gUrls.Add($gIdx) | Out-Null
+"built guides index"
 
 # Legal notice + privacy page (Spanish) from config.json owner details
 $legalVars = @{ 'legal_date' = (Get-Date -Format 'dd/MM/yyyy') }
@@ -138,6 +214,11 @@ foreach ($svc in $services) {
   foreach ($l in $langs) {
     $urls += "`n  <url>`n    <loc>https://vabeauty.studio$(SvcPath $l $svc.id)</loc>`n    <lastmod>$today</lastmod>`n$sAlt`n  </url>"
   }
+}
+foreach ($p in $gUrls) {
+  $gAlt = ($p.Keys | Sort-Object | ForEach-Object { "    <xhtml:link rel=`"alternate`" hreflang=`"$_`" href=`"https://vabeauty.studio$($p[$_])`"/>" }) -join "`n"
+  $gAlt += "`n    <xhtml:link rel=`"alternate`" hreflang=`"x-default`" href=`"https://vabeauty.studio$($p['es'])`"/>"
+  foreach ($l in ($p.Keys | Sort-Object)) { $urls += "`n  <url>`n    <loc>https://vabeauty.studio$($p[$l])</loc>`n    <lastmod>$today</lastmod>`n$gAlt`n  </url>" }
 }
 Write-Text (Join-Path $root 'sitemap.xml') @"
 <?xml version="1.0" encoding="UTF-8"?>

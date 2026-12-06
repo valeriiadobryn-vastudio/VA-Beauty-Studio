@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{g_title}}</title>
+  <meta name="description" content="{{g_desc}}" />
+  <link rel="canonical" href="https://vabeauty.studio{{g_path}}" />
+{{g_alternates}}
+  <meta property="og:type" content="{{g_ogtype}}" />
+  <meta property="og:site_name" content="VA Beauty Studio" />
+  <meta property="og:title" content="{{g_title}}" />
+  <meta property="og:description" content="{{g_desc}}" />
+  <meta property="og:url" content="https://vabeauty.studio{{g_path}}" />
+  <meta property="og:image" content="https://vabeauty.studio/img/{{g_img}}" />
+  <meta property="og:locale" content="{{og_locale}}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script type="application/ld+json">
+{{g_ld}}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{path}}" aria-label="VA Beauty Studio">
+      <div class="logo" aria-hidden="true">VA</div>
+      <div class="brand-text"><div class="brand-title">BEAUTY STUDIO</div></div>
+    </a>
+    <details class="lang">
+      <summary aria-label="{{lang_label}}">{{lang_code}}</summary>
+      <nav class="lang-menu" aria-label="{{lang_label}}">
+{{g_switcher}}
+      </nav>
+    </details>
+  </header>
+
+  <main class="page sp-page guide-page" id="top">
+    <nav class="sp-crumbs" aria-label="breadcrumb"><a href="{{path}}">{{sp_home}}</a> › <a href="{{g_index}}">{{g_guides}}</a>{{g_crumb}}</nav>
+
+    <article class="guide">
+      <h1 class="guide-title">{{g_h1}}</h1>
+      <p class="guide-lead">{{g_lead}}</p>
+{{g_main}}
+    </article>
+
+    <section class="guide-cta">
+      <a class="hero2-btn hero2-btn--book" href="{{path}}?book=">{{cta_book}}</a>
+      <a class="hero2-btn hero2-btn--wa" href="https://wa.me/34684301949" data-wa target="_blank" rel="noopener">
+        <img src="/img/whatsapp-64.png" width="22" height="22" alt="" aria-hidden="true"><span>WhatsApp</span>
+      </a>
+    </section>
+
+{{g_more}}
+
+    <section class="contact-strip" id="contact">
+      <div class="contact-inner">
+        <div class="contact-left">
+          <h2 class="contact-title">VA Beauty Studio</h2>
+          <div class="contact-text">
+            Carrer Albó 2, local 3, <br>
+            Ponent, 07013 Palma, <br>
+            Illes Balears<br>
+            <a class="contact-phone" href="tel:+34684301949">+34 684 301 949</a> ·
+            <a class="contact-phone contact-wa" href="https://wa.me/34684301949" data-wa target="_blank" rel="noopener">WhatsApp</a><br>
+            {{hours}}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <a href="/legal.html" rel="nofollow">{{legal_link}}</a>
+      <span>© VA Beauty Studio</span>
+    </footer>
+  </main>
+
+  <div class="bottom-bar">
+    <a class="bottom-btn bottom-btn--light" href="{{path}}?book=">{{cta_book}}</a>
+    <a class="bottom-btn bottom-btn--wa" href="https://wa.me/34684301949" data-wa target="_blank" rel="noopener">
+      <img src="/img/whatsapp-64.png" width="22" height="22" alt="" aria-hidden="true"><span>WhatsApp</span>
+    </a>
+    <a class="bottom-btn bottom-btn--accent" href="tel:+34684301949">{{cta_call}}</a>
+  </div>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

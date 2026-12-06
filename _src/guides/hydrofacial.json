@@ -1,0 +1,29 @@
+{
+  "img": "limpieza.jpg",
+  "service": "facial",
+  "date": "2026-12-07",
+  "es": {
+    "slug": "hydrofacial-palma-que-esperar",
+    "title": "Hydrofacial en Palma: qué es, qué esperar y precio | VA Beauty Studio",
+    "desc": "Qué es el Hydrofacial, cómo es una sesión, para qué piel es adecuado, cuidados después y precio en Palma (Ponent). Guía de VA Beauty Studio.",
+    "h1": "Hydrofacial: qué es y qué esperar",
+    "lead": "El Hydrofacial es una limpieza facial profunda que combina limpieza, exfoliación e hidratación en una sola sesión. La piel queda limpia, luminosa y sin tiempo de recuperación.",
+    "body": "<h2>¿Qué es el Hydrofacial?</h2><p>Es un tratamiento facial con un aparato que limpia la piel con agua y soluciones especiales mediante succión suave. En la misma sesión se limpia, se exfolia, se extraen impurezas de los poros y se aplican sérums hidratantes.</p><h2>¿Cómo es una sesión?</h2><ol><li>Desmaquillado y valoración de la piel.</li><li>Limpieza y exfoliación suave.</li><li>Extracción de impurezas de los poros.</li><li>Hidratación con sérums según tu tipo de piel.</li><li>Protección final.</li></ol><p>Es un tratamiento cómodo y relajante. La piel puede verse un poco rosada justo después, algo que pasa en poco tiempo.</p><h2>¿Para qué piel es adecuado?</h2><ul><li>Piel apagada o deshidratada.</li><li>Poros dilatados y puntos negros.</li><li>Piel mixta o grasa.</li><li>Antes de un evento, para lucir una piel luminosa.</li></ul><p>Si tienes una infección o una inflamación activa en la piel, o te has hecho otro tratamiento facial hace poco, coméntalo antes para elegir el momento adecuado.</p><h2>Cuidados después</h2><p>Durante el día del tratamiento, evita el maquillaje y el sol directo, y usa protector solar. Para mantener los resultados, muchas personas repiten la limpieza aproximadamente una vez al mes.</p><h2>Precio en VA Beauty Studio</h2><p>Los tratamientos de limpieza y equilibrio (Hydrofacial, limpieza facial combinada, peeling ultrasónico) empiezan desde 55 €. Ver todos los <a href=\"{{svc_link}}\">tratamientos faciales en Palma</a>.</p>",
+    "faq": [
+      ["¿El Hydrofacial tiene tiempo de recuperación?", "No. La piel puede verse un poco rosada justo después, pero puedes seguir con tu día con normalidad."],
+      ["¿Cuánto cuesta el Hydrofacial en Palma?", "En VA Beauty Studio, los tratamientos de limpieza y equilibrio, incluido el Hydrofacial, empiezan desde 55 €."]
+    ]
+  },
+  "en": {
+    "slug": "hydrofacial-palma-what-to-expect",
+    "title": "Hydrofacial in Palma: what it is, what to expect, price | VA Beauty Studio",
+    "desc": "What a Hydrofacial is, how a session works, which skin it suits, aftercare and the price in Palma (Ponent). A guide by VA Beauty Studio.",
+    "h1": "Hydrofacial: what it is and what to expect",
+    "lead": "A Hydrofacial is a deep facial cleanse that combines cleansing, exfoliation and hydration in one session. Your skin is left clean and glowing, with no downtime.",
+    "body": "<h2>What is a Hydrofacial?</h2><p>It is a facial treatment with a device that cleans the skin with water and special solutions using gentle suction. In one session the skin is cleansed, exfoliated, pores are cleared and hydrating serums are applied.</p><h2>What happens in a session?</h2><ol><li>Make-up removal and a skin check.</li><li>Cleansing and gentle exfoliation.</li><li>Pore extraction.</li><li>Hydration with serums chosen for your skin type.</li><li>Final protection.</li></ol><p>It is comfortable and relaxing. Your skin may look slightly pink straight afterwards, which passes quickly.</p><h2>Which skin is it for?</h2><ul><li>Dull or dehydrated skin.</li><li>Enlarged pores and blackheads.</li><li>Combination or oily skin.</li><li>Before an event, for a fresh glow.</li></ul><p>If you have an active skin infection or inflammation, or have had another facial treatment recently, mention it first so we can choose the right time.</p><h2>Aftercare</h2><p>On the day of the treatment, avoid make-up and direct sun, and use sunscreen. To keep the results, many people repeat the cleanse about once a month.</p><h2>Price at VA Beauty Studio</h2><p>Cleansing and balance treatments (Hydrofacial, combined facial cleansing, ultrasonic peel) start from €55. See all our <a href=\"{{svc_link}}\">facial treatments in Palma</a>.</p>",
+    "faq": [
+      ["Is there any downtime after a Hydrofacial?", "No. Your skin may look slightly pink straight afterwards, but you can carry on with your day as normal."],
+      ["How much is a Hydrofacial in Palma?", "At VA Beauty Studio, cleansing and balance treatments, including Hydrofacial, start from €55."]
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "img": "ig/p1.jpg",
+  "service": "pedicure",
+  "date": "2026-12-07",
+  "es": {
+    "slug": "manicura-y-pedicura-para-hombres-palma",
+    "title": "Manicura y pedicura para hombres en Palma | VA Beauty Studio",
+    "desc": "Manicura y pedicura masculina en Palma (Ponent): qué incluye, cada cuánto hacerla y precios. Sin esmalte, discreta y sin dolor.",
+    "h1": "Manicura y pedicura para hombres en Palma",
+    "lead": "Unas manos y unos pies cuidados dicen mucho, también en los hombres. La manicura y la pedicura masculinas son discretas, sin esmalte y con un resultado natural.",
+    "body": "<h2>¿Qué incluye la manicura para hombres?</h2><p>Cuidado de cutículas, forma y longitud de las uñas, pulido para un aspecto natural e hidratación de las manos. No llevan esmalte: el objetivo es que las manos se vean limpias y cuidadas, no «hechas».</p><h2>¿Y la pedicura?</h2><p>Nuestra pedicura es técnica, con aparato: se tratan las uñas, las cutículas, las durezas y los talones en seco, sin cortes y sin dolor. Es ideal si tienes uñas gruesas, durezas o talones agrietados, o si haces mucho deporte. Lee más en nuestra guía sobre la <a href=\"{{guide_pedicure}}\">pedicura técnica</a>.</p><h2>¿Cada cuánto?</h2><ul><li><b>Manicura:</b> cada 3–4 semanas.</li><li><b>Pedicura:</b> cada 4–6 semanas, y más a menudo en verano.</li></ul><h2>Precios en VA Beauty Studio</h2><p>Manicura para hombre: 40 €. Pedicura para hombre: 65 €. Puedes reservar online o por WhatsApp. Más detalles en las páginas de <a href=\"{{link_manicure}}\">manicura</a> y <a href=\"{{svc_link}}\">pedicura en Palma</a>.</p>",
+    "faq": [
+      ["¿Hacéis manicura y pedicura para hombres?", "Sí. La manicura para hombre cuesta 40 € y la pedicura para hombre 65 €, sin esmalte y con un acabado natural."],
+      ["¿Cada cuánto debe hacerse un hombre la pedicura?", "Lo habitual es cada 4–6 semanas, y algo más a menudo en verano o si haces mucho deporte."]
+    ]
+  },
+  "en": {
+    "slug": "mens-manicure-and-pedicure-palma",
+    "title": "Men's manicure and pedicure in Palma | VA Beauty Studio",
+    "desc": "Men's manicure and pedicure in Palma (Ponent): what's included, how often to go and prices. No polish, discreet and pain-free.",
+    "h1": "Men's manicure and pedicure in Palma",
+    "lead": "Well-groomed hands and feet make a difference, for men too. A men's manicure and pedicure is discreet, with no polish and a natural finish.",
+    "body": "<h2>What does a men's manicure include?</h2><p>Cuticle care, nail shape and length, buffing for a natural look and a hand moisturiser. No polish: the aim is hands that look clean and cared for, not “done”.</p><h2>And the pedicure?</h2><p>Our pedicure is a machine pedicure: nails, cuticles, calluses and heels are treated dry, with no cuts and no pain. It is ideal if you have thick nails, calluses or cracked heels, or if you do a lot of sport. Read more in our guide to the <a href=\"{{guide_pedicure}}\">machine pedicure</a>.</p><h2>How often?</h2><ul><li><b>Manicure:</b> every 3–4 weeks.</li><li><b>Pedicure:</b> every 4–6 weeks, more often in summer.</li></ul><h2>Prices at VA Beauty Studio</h2><p>Men's manicure: €40. Men's pedicure: €65. Book online or on WhatsApp. More on our <a href=\"{{link_manicure}}\">manicure</a> and <a href=\"{{svc_link}}\">pedicure in Palma</a> pages.</p>",
+    "faq": [
+      ["Do you do manicures and pedicures for men?", "Yes. A men's manicure costs €40 and a men's pedicure €65, with no polish and a natural finish."],
+      ["How often should men have a pedicure?", "Usually every 4–6 weeks, and a little more often in summer or if you do a lot of sport."]
+    ]
+  }
+}
