@@ -1538,3 +1538,16 @@ html[lang="ru"] .langs a[data-lang="ru"]{
 @media (max-width: 899px){
   .svc-card .svc-title{ min-height:2.6em; display:flex; align-items:center; justify-content:center; }
 }
+
+/* ===== Real logo (gold VA ring) ===== */
+.logo.logo-img{ display:block; width:40px; height:40px; border-radius:50%; object-fit:cover; background:none; flex:none; box-shadow:0 0 0 1px rgba(214,162,74,.35); }
+@media (min-width: 900px){ .logo.logo-img{ width:46px; height:46px; } }
+@media (max-width: 420px){ .topbar .logo.logo-img{ width:36px; height:36px; } }
+/* Contact block: logo + phone and hours (address is in the map block above) */
+.contact-left{ display:flex; align-items:center; gap:18px; }
+.contact-logo{ width:130px; height:130px; border-radius:50%; flex:none; }
+.contact-left .contact-text{ font-size:16px; line-height:1.6; }
+@media (max-width: 599px){
+  .contact-left{ flex-direction:column; gap:10px; }
+  .contact-logo{ width:120px; height:120px; }
+}
