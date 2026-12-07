@@ -448,4 +448,54 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://vabeauty.studio/uk/podarunkovyi-sertyfikat/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vabeauty.studio/tarjeta-regalo/"/>
   </url>
+  <url>
+    <loc>https://vabeauty.studio/de/karriere/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vabeauty.studio/de/karriere/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vabeauty.studio/en/careers/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vabeauty.studio/trabaja-con-nosotros/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vabeauty.studio/ru/vakansii/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://vabeauty.studio/uk/vakansii/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vabeauty.studio/trabaja-con-nosotros/"/>
+  </url>
+  <url>
+    <loc>https://vabeauty.studio/en/careers/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vabeauty.studio/de/karriere/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vabeauty.studio/en/careers/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vabeauty.studio/trabaja-con-nosotros/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vabeauty.studio/ru/vakansii/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://vabeauty.studio/uk/vakansii/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vabeauty.studio/trabaja-con-nosotros/"/>
+  </url>
+  <url>
+    <loc>https://vabeauty.studio/trabaja-con-nosotros/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vabeauty.studio/de/karriere/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vabeauty.studio/en/careers/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vabeauty.studio/trabaja-con-nosotros/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vabeauty.studio/ru/vakansii/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://vabeauty.studio/uk/vakansii/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vabeauty.studio/trabaja-con-nosotros/"/>
+  </url>
+  <url>
+    <loc>https://vabeauty.studio/ru/vakansii/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vabeauty.studio/de/karriere/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vabeauty.studio/en/careers/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vabeauty.studio/trabaja-con-nosotros/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vabeauty.studio/ru/vakansii/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://vabeauty.studio/uk/vakansii/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vabeauty.studio/trabaja-con-nosotros/"/>
+  </url>
+  <url>
+    <loc>https://vabeauty.studio/uk/vakansii/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vabeauty.studio/de/karriere/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vabeauty.studio/en/careers/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vabeauty.studio/trabaja-con-nosotros/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vabeauty.studio/ru/vakansii/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://vabeauty.studio/uk/vakansii/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vabeauty.studio/trabaja-con-nosotros/"/>
+  </url>
 </urlset>

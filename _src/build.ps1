@@ -62,7 +62,10 @@ function GaSnippet($v) {
   else { $lib = 'gtag/js'; $start = 'gtag("config", "' + $gaId + '");' }
   $gaTpl.Replace('__START__', $start).Replace('__LIB__', $lib).Replace('__GA__', $gaId).Replace('__TXT__', $txt).TrimEnd()
 }
-function PLinks($l) { "<a href=`"$(PPath $l 'prices')`">$($xPages.prices.$l.nav)</a> <a href=`"$(PPath $l 'gift')`">$($xPages.gift.$l.nav)</a>" }
+# Careers page (self-employed roles) + home banner, texts in careers.json
+$xCar = Read-Text (Join-Path $src 'careers.json') | ConvertFrom-Json
+function CPath($l) { $s = $xCar.$l.slug; if ($l -eq 'es') { "/$s/" } else { "/$l/$s/" } }
+function PLinks($l) { "<a href=`"$(PPath $l 'prices')`">$($xPages.prices.$l.nav)</a> <a href=`"$(PPath $l 'gift')`">$($xPages.gift.$l.nav)</a> <a href=`"$(CPath $l)`">$($xCar.$l.nav)</a>" }
 
 $allVars = @{}
 foreach ($lang in $langs) {
@@ -81,6 +84,7 @@ foreach ($lang in $langs) {
   $vars['rating_fmt'] = if ($lang -eq 'en') { [string]$config.google_rating } else { ([string]$config.google_rating).Replace('.', ',') }
   $outDir = if ($isMain) { $root } else { Join-Path $root $lang }
   foreach ($sid in 'manicure', 'pedicure', 'extensions', 'facial') { $vars["sp_link_$sid"] = "$($vars['path'])$($vars["sp_$($sid)_slug"])/" }
+  $vars['careers_banner'] = "<aside class=`"hire-banner`" aria-label=`"$($xCar.$lang.nav)`"><p>$($xCar.$lang.banner)</p><a class=`"hire-btn`" href=`"$(CPath $lang)`">$($xCar.$lang.banner_btn) ›</a></aside>"
   $vars['guides_footer'] = (PLinks $lang) + ' ' + $(switch ($lang) { 'es' { '<a href="/guias/">Guías de belleza</a>' } 'en' { '<a href="/en/guides/">Beauty guides</a>' } default { '' } })
 
   Write-Text (Join-Path $outDir 'index.html')   (Fill $page   $vars "$lang/index")
@@ -129,7 +133,8 @@ foreach ($svc in $services) {
       "        <li><a href=`"$(SvcPath $lang $_.id)`">$($v["sp_$($_.id)_h1"])</a></li>" }) +
       "        <li><a href=`"$($v['path'])#services`">$($v['services_heading'])</a></li>" +
       "        <li><a href=`"$(PPath $lang 'prices')`">$($xPages.prices.$lang.nav)</a></li>" +
-      "        <li><a href=`"$(PPath $lang 'gift')`">$($xPages.gift.$lang.nav)</a></li>" + $(if ($lang -eq 'es') { "`n        <li><a href=`"/guias/`">Guías de belleza</a></li>" } elseif ($lang -eq 'en') { "`n        <li><a href=`"/en/guides/`">Beauty guides</a></li>" } else { '' })) -join "`n"
+      "        <li><a href=`"$(PPath $lang 'gift')`">$($xPages.gift.$lang.nav)</a></li>" +
+      "        <li><a href=`"$(CPath $lang)`">$($xCar.$lang.nav)</a></li>" + $(if ($lang -eq 'es') { "`n        <li><a href=`"/guias/`">Guías de belleza</a></li>" } elseif ($lang -eq 'en') { "`n        <li><a href=`"/en/guides/`">Beauty guides</a></li>" } else { '' })) -join "`n"
     $out = Join-Path $root ($v['sp_path'].Trim('/') -replace '/', '\')
     Write-Text (Join-Path $out 'index.html') (Fill $svcTpl $v "$lang/$id")
   }
@@ -253,6 +258,42 @@ foreach ($xid in 'prices', 'gift') {
   }
   "built page: $xid"
 }
+
+# Careers page in all languages (JobPosting for Google Jobs)
+$cPaths = @{}; foreach ($l in $langs) { $cPaths[$l] = CPath $l }
+$gUrls.Add($cPaths) | Out-Null
+foreach ($l in $langs) {
+  $t = $xCar.$l; $v = $allVars[$l].Clone()
+  $waBase = 'https://wa.me/34684301949?text='
+  $roles = ($t.roles | ForEach-Object {
+    "<li class=`"role-card`"><h3>$(Esc $_[0])</h3><p>$(Esc $_[1])</p><a class=`"role-apply`" href=`"$waBase$([uri]::EscapeDataString($t.wa + $_[0]))`" target=`"_blank`" rel=`"noopener`">$(Esc $t.button) ›</a></li>" }) -join ''
+  $main = "<h2>$(Esc $t.roles_h)</h2><ul class=`"role-list`">$roles</ul>" +
+          "<h2>$(Esc $t.offer_h)</h2><ul>$(($t.offer | ForEach-Object { "<li>$(Esc $_)</li>" }) -join '')</ul>" +
+          "<h2>$(Esc $t.need_h)</h2><ul>$(($t.need | ForEach-Object { "<li>$(Esc $_)</li>" }) -join '')</ul>" +
+          "<h2>$(Esc $t.how_h)</h2><ol>$(($t.steps | ForEach-Object { "<li>$(Esc $_)</li>" }) -join '')</ol>" +
+          "<p class=`"gift-cta`"><a class=`"hero2-btn hero2-btn--wa`" href=`"$waBase$([uri]::EscapeDataString($t.wa))`" target=`"_blank`" rel=`"noopener`"><img src=`"/img/whatsapp-64.png`" width=`"22`" height=`"22`" alt=`"`" aria-hidden=`"true`"><span>$(Esc $t.button)</span></a></p>"
+  $faqHtml = ($t.faq | ForEach-Object { "<details><summary>$(Esc $_[0])</summary><p>$(Esc $_[1])</p></details>" }) -join "`n"
+  $url = "https://vabeauty.studio$($cPaths[$l])"
+  $jobDesc = "<p>$($t.lead)</p><p>$($t.roles_h):</p><ul>$(($t.roles | ForEach-Object { "<li>$($_[0]) — $($_[1])</li>" }) -join '')</ul><p>$($t.offer_h):</p><ul>$(($t.offer | ForEach-Object { "<li>$_</li>" }) -join '')</ul><p>$($t.need_h):</p><ul>$(($t.need | ForEach-Object { "<li>$_</li>" }) -join '')</ul><p>$($t.how_h): WhatsApp +34 684 301 949.</p>"
+  $ld = [ordered]@{ '@context'='https://schema.org'; '@graph'=@(
+    [ordered]@{ '@type'='JobPosting'; title=$t.job_title; description=$jobDesc; datePosted=$xCar.posted; validThrough="$($xCar.valid)T23:59"; employmentType=@('CONTRACTOR','PART_TIME','FULL_TIME'); directApply=$false; inLanguage=$l; url=$url
+      hiringOrganization=[ordered]@{ '@type'='Organization'; name='VA Beauty Studio'; sameAs='https://vabeauty.studio/'; logo='https://vabeauty.studio/img/logo-512.jpg' }
+      jobLocation=[ordered]@{ '@type'='Place'; address=[ordered]@{ '@type'='PostalAddress'; streetAddress='Carrer Albó 2, local 3'; addressLocality='Palma'; addressRegion='Illes Balears'; postalCode='07013'; addressCountry='ES' } } },
+    [ordered]@{ '@type'='FAQPage'; mainEntity=@($t.faq | ForEach-Object { [ordered]@{ '@type'='Question'; name=$_[0]; acceptedAnswer=[ordered]@{ '@type'='Answer'; text=$_[1] } } }) },
+    [ordered]@{ '@type'='BreadcrumbList'; itemListElement=@(
+      [ordered]@{ '@type'='ListItem'; position=1; name=$v['sp_home']; item="https://vabeauty.studio$($v['path'])" },
+      [ordered]@{ '@type'='ListItem'; position=2; name=$t.h1; item=$url }) }
+  ) }
+  $v['g_title'] = Esc $t.title; $v['g_desc'] = Esc $t.desc; $v['g_h1'] = Esc $t.h1; $v['g_lead'] = Esc $t.lead
+  $v['g_path'] = $cPaths[$l]; $v['g_img'] = 'ai-manicura.jpg'; $v['g_ogtype'] = 'website'
+  $v['g_alternates'] = GAlts $cPaths; $v['g_switcher'] = GSwitch $cPaths
+  $v['g_ld'] = ($ld | ConvertTo-Json -Depth 8)
+  $v['g_index'] = $cPaths[$l]; $v['g_guides'] = Esc $t.h1; $v['g_crumb'] = ''
+  $v['g_main'] = "      <div class=`"guide-body xpage-body xpage-careers`">$main</div>`n      <section class=`"faq guide-faq`"><h2 class=`"faq-title`">$($v['faq_title'])</h2>`n$faqHtml`n      </section>"
+  $v['g_more'] = "    <section class=`"sp-other`">`n      <ul>`n        <li><a href=`"$($v['path'])#services`">$($v['services_heading'])</a></li>`n        <li><a href=`"$(PPath $l 'prices')`">$($xPages.prices.$l.nav)</a></li>`n      </ul>`n    </section>"
+  Write-Text (Join-Path $root (($cPaths[$l].Trim('/') -replace '/', '\') + '\index.html')) (Fill $gTpl $v "$l/careers")
+}
+"built page: careers"
 
 # Legal notice + privacy page (Spanish) from config.json owner details
 $legalVars = @{ 'legal_date' = (Get-Date -Format 'dd/MM/yyyy') }

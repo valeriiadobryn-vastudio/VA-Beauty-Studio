@@ -1578,3 +1578,15 @@ html[lang="ru"] .langs a[data-lang="ru"]{
 .greviews-btns{ display:grid; grid-template-columns:1fr 1fr; gap:10px; max-width:460px; margin:0 auto; }
 .greviews-btn{ display:block; padding:12px 8px; border-radius:12px; border:1px solid #d6a24a; color:#2f2920; text-decoration:none; font-weight:700; font-size:15px; }
 .greviews-btn--write{ background:var(--black); color:var(--gold-2); border-color:var(--black); }
+
+/* Hiring banner (home) + careers page */
+.hire-banner{ max-width:640px; margin:18px auto 8px; padding:16px 18px; background:var(--black); color:var(--gold-2); border:1px solid rgba(214,162,74,.55); border-radius:14px; text-align:center; }
+.hire-banner p{ margin:0 0 12px; font-size:15px; line-height:1.5; color:#f3e6c8; }
+.hire-btn{ display:inline-block; padding:10px 18px; border-radius:10px; background:var(--gold-2); color:#1a1408; font-weight:700; text-decoration:none; }
+.hire-btn:hover{ background:var(--gold); }
+.xpage-careers .role-list{ list-style:none; padding:0; display:grid; gap:12px; }
+@media (min-width:700px){ .xpage-careers .role-list{ grid-template-columns:repeat(3,1fr); } }
+.xpage-careers .role-card{ background:#faf6ee; border:1px solid rgba(214,162,74,.35); border-radius:14px; padding:14px 16px; display:flex; flex-direction:column; gap:6px; }
+.xpage-careers .role-card h3{ margin:0; font-size:17px; }
+.xpage-careers .role-card p{ margin:0; flex-grow:1; }
+.role-apply{ color:#1e8a4c; font-weight:700; text-decoration:none; }
