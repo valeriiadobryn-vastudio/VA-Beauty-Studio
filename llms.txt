@@ -1,6 +1,6 @@
 # VA Beauty Studio
 
-> Beauty salon in Palma de Mallorca (Ponent): manicure, pedicure, technical pedicure (pain-free nail and foot care), nail extensions and facial treatments. The team speaks Ukrainian, Spanish, English, German and Russian.
+> Beauty salon in Palma de Mallorca (Ponent): manicure, pedicure, machine pedicure (pain-free nail and foot care), nail extensions and facial treatments. The team speaks Ukrainian, Spanish, English, German and Russian.
 
 - Address: Carrer Albó 2, local 3, Ponent, 07013 Palma, Illes Balears, Spain
 - Phone and WhatsApp Business: +34 684 301 949 (https://wa.me/34684301949)
@@ -12,7 +12,7 @@
 
 - Manicure: from €35 — without polish women €35 / men €40; regular polish clear €40 / colour €45; gel polish €60; gel strengthening S/M/L €65/€70/€75
 - Pedicure: from €55 — without polish women €55 / men €65; regular polish €60; gel polish €65
-- Technical pedicure (Pedicura técnica): every pedicure is a technical (machine), pain-free pedicure; prices as Pedicure above (from €55 women / €65 men)
+- Machine pedicure (Pedicura técnica): every pedicure is a machine, pain-free pedicure; prices as Pedicure above (from €55 women / €65 men)
 - Nail extensions: S (0–1) €70, M (2–3) €75, L (4) €80
 - Additional services: French tips €10, chrome powder / stamping €5, simple hand-painted nail art €10, detailed nail art €15, spa treatment (scrub + nourishing candle or spa gloves) €15, paraffin €10
 - Nail shape restoration: from €10 (depending on length); gel and gel polish removal
@@ -32,7 +32,7 @@
 ## Service pages
 
 - Manicure: https://vabeauty.studio/en/manicure-palma/ (ES https://vabeauty.studio/manicura-palma/, UA https://vabeauty.studio/uk/manikiur-palma/, DE https://vabeauty.studio/de/manikuere-palma/, RU https://vabeauty.studio/ru/manikyur-palma/)
-- Pedicure (technical pedicure): https://vabeauty.studio/en/pedicure-palma/ (ES https://vabeauty.studio/pedicura-palma/, UA https://vabeauty.studio/uk/pedykiur-palma/, DE https://vabeauty.studio/de/pedikuere-palma/, RU https://vabeauty.studio/ru/pedikyur-palma/)
+- Pedicure (machine pedicure): https://vabeauty.studio/en/pedicure-palma/ (ES https://vabeauty.studio/pedicura-palma/, UA https://vabeauty.studio/uk/pedykiur-palma/, DE https://vabeauty.studio/de/pedikuere-palma/, RU https://vabeauty.studio/ru/pedikyur-palma/)
 - Nail extensions: https://vabeauty.studio/en/nail-extensions-palma/ (ES https://vabeauty.studio/extensiones-de-unas-palma/, UA https://vabeauty.studio/uk/naroshchuvannia-nihtiv-palma/, DE https://vabeauty.studio/de/nagelverlaengerung-palma/, RU https://vabeauty.studio/ru/narashchivanie-nogtey-palma/)
 - Facial treatments: https://vabeauty.studio/en/facial-treatments-palma/ (ES https://vabeauty.studio/tratamientos-faciales-palma/, UA https://vabeauty.studio/uk/doglyad-za-oblychchiam-palma/, DE https://vabeauty.studio/de/gesichtsbehandlungen-palma/, RU https://vabeauty.studio/ru/ukhod-za-litsom-palma/)
 
