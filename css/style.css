@@ -1559,3 +1559,12 @@ html[lang="ru"] .langs a[data-lang="ru"]{
 .xpage-prices .price-more{ margin:0 0 8px; font-size:14px; }
 .gift-cta{ margin:18px 0 6px; text-align:center; }
 .gift-cta .hero2-btn{ display:inline-flex; align-items:center; gap:8px; text-decoration:none; }
+
+/* ===== Cookie banner (only when Google Analytics is on) ===== */
+.cookie-banner{ position:fixed; left:50%; transform:translateX(-50%); bottom:72px; z-index:80; width:min(560px, calc(100% - 20px)); background:#111; color:#f3ead8; border:1px solid rgba(214,162,74,.5); border-radius:14px; padding:14px 16px; box-shadow:0 8px 30px rgba(0,0,0,.35); font-size:14px; line-height:1.45; }
+.cookie-banner p{ margin:0 0 10px; }
+.cookie-banner a{ color:#d6a24a; }
+.cookie-btns{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.cookie-btns button{ padding:11px 8px; border-radius:10px; border:1px solid #d6a24a; background:transparent; color:#f3ead8; font:inherit; font-weight:700; cursor:pointer; }
+.cookie-btns button[data-c="granted"]{ background:#d6a24a; color:#111; }
+.site-footer a + a{ margin-left:12px; }

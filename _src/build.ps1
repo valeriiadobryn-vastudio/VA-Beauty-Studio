@@ -52,6 +52,14 @@ $thanks = Read-Text (Join-Path $src 'gracias-template.html')
 # Extra pages (price list, gift voucher) in all languages, texts in pages.json
 $xPages = Read-Text (Join-Path $src 'pages.json') | ConvertFrom-Json
 function PPath($l, $id) { $s = $xPages.$id.$l.slug; if ($l -eq 'es') { "/$s/" } else { "/$l/$s/" } }
+# Google Analytics + cookie banner: only when config.json has ga_id (e.g. G-XXXXXXX)
+$gaId = [string]$config.ga_id
+$gaTpl = Read-Text (Join-Path $src 'ga-snippet.html')
+function GaSnippet($v) {
+  if (-not $gaId) { return '' }
+  $txt = [ordered]@{ text=$v['ck_text']; accept=$v['ck_accept']; reject=$v['ck_reject']; more=$v['ck_more']; settings=$v['ck_settings'] } | ConvertTo-Json -Compress
+  $gaTpl.Replace('__GA__', $gaId).Replace('__TXT__', $txt).TrimEnd()
+}
 function PLinks($l) { "<a href=`"$(PPath $l 'prices')`">$($xPages.prices.$l.nav)</a> <a href=`"$(PPath $l 'gift')`">$($xPages.gift.$l.nav)</a>" }
 
 $allVars = @{}
@@ -67,6 +75,7 @@ foreach ($lang in $langs) {
   $isMain = ($lang -eq 'es')
   $vars['path'] = if ($isMain) { '/' } else { "/$lang/" }
   $vars['redirect_script'] = if ($isMain) { $redirect } else { '' }
+  $vars['ga_snippet'] = GaSnippet $vars
   $outDir = if ($isMain) { $root } else { Join-Path $root $lang }
   foreach ($sid in 'manicure', 'pedicure', 'extensions', 'facial') { $vars["sp_link_$sid"] = "$($vars['path'])$($vars["sp_$($sid)_slug"])/" }
   $vars['guides_footer'] = (PLinks $lang) + ' ' + $(switch ($lang) { 'es' { '<a href="/guias/">Guías de belleza</a>' } 'en' { '<a href="/en/guides/">Beauty guides</a>' } default { '' } })
@@ -245,6 +254,9 @@ foreach ($xid in 'prices', 'gift') {
 # Legal notice + privacy page (Spanish) from config.json owner details
 $legalVars = @{ 'legal_date' = (Get-Date -Format 'dd/MM/yyyy') }
 foreach ($p in $config.PSObject.Properties) { $legalVars[$p.Name] = $p.Value }
+$legalVars['ga_snippet'] = GaSnippet $allVars['es']
+$legalVars['legal_cookies_own'] = if ($gaId) { 'Esta web <b>no utiliza cookies de publicidad</b>. Solo usa cookies de análisis de Google Analytics <b>si las aceptas</b> en el aviso de cookies.' } else { 'Esta web <b>no utiliza cookies propias</b> de análisis ni de publicidad.' }
+$legalVars['legal_ga'] = if ($gaId) { '<li><b>Google Analytics</b> (Google Ireland Ltd.): si pulsas «Aceptar», instala cookies de análisis (_ga, _ga_*, duración máxima 2 años) para contar las visitas de forma agregada. Si pulsas «Rechazar», no se instalan cookies y Google solo recibe señales técnicas sin cookies (modo de consentimiento de Google), sin identificarte. Puedes cambiar tu elección en cualquier momento: <a href="#" data-cookie-settings>Configurar cookies</a>. Base legal: tu consentimiento (art. 22.2 LSSI y art. 6.1.a RGPD).</li>' } else { '' }
 Write-Text (Join-Path $root 'legal.html') (Fill (Read-Text (Join-Path $src 'legal-template.html')) $legalVars 'legal')
 "built /legal.html"
 if ($config.owner_nie -notmatch '^[XYZ]\d{7}[A-Z]$') { Write-Warning "owner_nie is not a confirmed NIE yet - do not publish legal.html" }
