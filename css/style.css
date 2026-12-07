@@ -1529,3 +1529,12 @@ html[lang="ru"] .langs a[data-lang="ru"]{
     padding:22px 26px; max-width:300px;
   }
 }
+
+/* Service cards: same height for the link line, so all "Book" buttons line up */
+.svc-card .svc-more{ line-height:1.35; min-height:calc(1.35em + 2px); }
+@media (max-width: 899px){
+  .svc-card .svc-more{ min-height:calc(2.7em + 2px); }
+}
+@media (max-width: 899px){
+  .svc-card .svc-title{ min-height:2.6em; display:flex; align-items:center; justify-content:center; }
+}
