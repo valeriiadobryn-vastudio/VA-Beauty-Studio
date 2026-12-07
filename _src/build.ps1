@@ -81,10 +81,40 @@ foreach ($lang in $langs) {
   $vars['path'] = if ($isMain) { '/' } else { "/$lang/" }
   $vars['redirect_script'] = if ($isMain) { $redirect } else { '' }
   $vars['ga_snippet'] = GaSnippet $vars
+  # Price lists as menu rows: name on the left, price on the right ("Name — price")
+  foreach ($k in @($vars.Keys | Where-Object { $_ -match '^svc\d+_list$' })) {
+    $vars[$k] = [regex]::Replace([string]$vars[$k], '<li>([^<]+?) — ([^<]+)</li>', {
+      param($m) $p = $m.Groups[2].Value; $cls = if ($p.Length -gt 8) { 'pr pr-long' } else { 'pr' }
+      "<li class=`"$cls`"><span class=`"pr-n`">$($m.Groups[1].Value)</span><span class=`"pr-p`">$p</span></li>" })
+  }
   $vars['rating_fmt'] = if ($lang -eq 'en') { [string]$config.google_rating } else { ([string]$config.google_rating).Replace('.', ',') }
   $outDir = if ($isMain) { $root } else { Join-Path $root $lang }
   foreach ($sid in 'manicure', 'pedicure', 'extensions', 'facial') { $vars["sp_link_$sid"] = "$($vars['path'])$($vars["sp_$($sid)_slug"])/" }
   $vars['careers_banner'] = "<aside class=`"hire-banner`" aria-label=`"$($xCar.$lang.nav)`"><p>$($xCar.$lang.banner)</p><a class=`"hire-btn`" href=`"$(CPath $lang)`">$($xCar.$lang.banner_btn) ›</a></aside>"
+  $vars['contact_block'] = @"
+    <section class="contact-strip contact2" id="contact">
+      <div class="c2-inner">
+        <div class="c2-brand">
+          <img class="c2-logo" src="/img/logo-96.jpg?v=2" width="64" height="64" loading="lazy" alt="">
+          <h2 class="c2-name">VA Beauty Studio</h2>
+        </div>
+        <div class="c2-col">
+          <p class="c2-label" aria-hidden="true">📍</p>
+          <p>Carrer Albó 2, local 3<br>Ponent, 07013 Palma<br>Illes Balears</p>
+          <a class="c2-link" href="https://maps.google.com/?cid=1932279916271104773" target="_blank" rel="noopener">$($vars['map_open']) ›</a>
+        </div>
+        <div class="c2-col">
+          <p class="c2-label" aria-hidden="true">🕙</p>
+          <p>$($vars['hours'])</p>
+          <p class="c2-phone"><a href="tel:+34684301949">+34 684 301 949</a></p>
+        </div>
+        <div class="c2-social">
+          <a class="c2-ic" href="https://wa.me/34684301949" data-wa target="_blank" rel="noopener" aria-label="WhatsApp"><img src="/img/whatsapp-64.png" width="44" height="44" loading="lazy" alt=""></a>
+          <a class="c2-ic" href="https://www.instagram.com/va_beauty_studio__/" target="_blank" rel="noopener" aria-label="Instagram"><img src="/img/instagram.png" width="44" height="44" loading="lazy" alt=""></a>
+        </div>
+      </div>
+    </section>
+"@
   $vars['guides_footer'] = (PLinks $lang) + ' ' + $(switch ($lang) { 'es' { '<a href="/guias/">Guías de belleza</a>' } 'en' { '<a href="/en/guides/">Beauty guides</a>' } default { '' } })
 
   Write-Text (Join-Path $outDir 'index.html')   (Fill $page   $vars "$lang/index")
