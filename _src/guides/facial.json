@@ -1,0 +1,29 @@
+{
+  "img": "lifting.jpg",
+  "service": "facial",
+  "date": "2026-12-07",
+  "es": {
+    "slug": "que-tratamiento-facial-elegir",
+    "title": "¿Qué tratamiento facial elegir? Guía según tu piel | VA Beauty Studio",
+    "desc": "Limpieza, hidratación, renovación o lifting: qué tratamiento facial elegir según lo que necesita tu piel. Con precios en Palma.",
+    "h1": "¿Qué tratamiento facial elegir?",
+    "lead": "Cada tratamiento facial responde a un objetivo distinto. Esta guía te ayuda a orientarte según lo que buscas para tu piel.",
+    "body": "<h2>Si quieres una piel limpia y equilibrada</h2><p>Para poros obstruidos, brillos o una piel apagada por la contaminación y el maquillaje, empieza por <b>Limpieza &amp; Equilibrio</b>: Hydrofacial, limpieza facial combinada o peeling ultrasónico. Es la mejor base antes de cualquier otro tratamiento. Desde 55 €.</p><h2>Si tu piel está deshidratada o sin luz</h2><p>Si notas tirantez, falta de jugosidad o un tono cansado, la opción es <b>Hidratación &amp; Glow</b>: mesoterapia sin agujas o un programa facial personalizado. Desde 65 €.</p><h2>Si quieres mejorar textura, manchas o marcas</h2><p>Para una piel con textura irregular, tono desigual o marcas, la <b>Renovación de la piel</b> trabaja con peelings químicos, enzimáticos, glow peelings y microexfoliación. Desde 80 €.</p><h2>Si buscas firmeza y efecto lifting</h2><p>Para líneas finas y pérdida de firmeza, <b>Lifting &amp; Rejuvenecimiento</b> combina microneedling (Dermapen), microcorrientes y carboxiterapia. Desde 85 €.</p><h2>¿No sabes por dónde empezar?</h2><p>Lo más sencillo es reservar una limpieza: durante la cita valoramos tu piel y te recomendamos el siguiente paso. Si tienes alguna condición de la piel o estás embarazada, coméntalo antes del tratamiento. Más información en <a href=\"{{svc_link}}\">tratamientos faciales en Palma</a>.</p>",
+    "faq": [
+      ["¿Qué tratamiento facial es mejor para empezar?", "Una limpieza (Hydrofacial, limpieza combinada o peeling ultrasónico) es la mejor base. Desde 55 € en VA Beauty Studio."],
+      ["¿Cuánto cuesta un tratamiento facial en Palma?", "En VA Beauty Studio: limpieza desde 55 €, hidratación desde 65 €, renovación de la piel desde 80 € y lifting desde 85 €."]
+    ]
+  },
+  "en": {
+    "slug": "which-facial-treatment-to-choose",
+    "title": "Which facial treatment to choose? A guide by skin goal | VA Beauty Studio",
+    "desc": "Cleansing, hydration, skin renewal or lifting: which facial treatment to choose for what your skin needs. With prices in Palma.",
+    "h1": "Which facial treatment should I choose?",
+    "lead": "Each facial treatment answers a different goal. This guide helps you find your way based on what you want for your skin.",
+    "body": "<h2>If you want clean, balanced skin</h2><p>For clogged pores, shine or skin that looks dull from pollution and make-up, start with <b>Cleansing &amp; Balance</b>: Hydrofacial, combined facial cleansing or ultrasonic peel. It is the best base before any other treatment. From €55.</p><h2>If your skin is dehydrated or lacks glow</h2><p>If your skin feels tight, lacks bounce or looks tired, choose <b>Hydration &amp; Glow</b>: needle-free mesotherapy or a personalised facial programme. From €65.</p><h2>If you want to improve texture, spots or marks</h2><p>For uneven texture, uneven tone or marks, <b>Skin renewal</b> uses chemical peels, enzyme peels, glow peels and micro-exfoliation. From €80.</p><h2>If you want firmness and a lifting effect</h2><p>For fine lines and loss of firmness, <b>Lifting &amp; Rejuvenation</b> combines microneedling (Dermapen), microcurrent and carboxytherapy. From €85.</p><h2>Not sure where to start?</h2><p>The easiest way is to book a cleansing: during the appointment we look at your skin and recommend the next step. If you have a skin condition or are pregnant, tell us before the treatment. More on our <a href=\"{{svc_link}}\">facial treatments in Palma</a> page.</p>",
+    "faq": [
+      ["Which facial treatment is best to start with?", "A cleansing (Hydrofacial, combined cleansing or ultrasonic peel) is the best base. From €55 at VA Beauty Studio."],
+      ["How much is a facial treatment in Palma?", "At VA Beauty Studio: cleansing from €55, hydration from €65, skin renewal from €80 and lifting from €85."]
+    ]
+  }
+}

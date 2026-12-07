@@ -1568,3 +1568,13 @@ html[lang="ru"] .langs a[data-lang="ru"]{
 .cookie-btns button{ padding:11px 8px; border-radius:10px; border:1px solid #d6a24a; background:transparent; color:#f3ead8; font:inherit; font-weight:700; cursor:pointer; }
 .cookie-btns button[data-c="granted"]{ background:#d6a24a; color:#111; }
 .site-footer a + a{ margin-left:12px; }
+
+/* ===== Google reviews block ===== */
+.greviews{ max-width:640px; margin:10px auto 6px; padding:20px 16px; text-align:center; }
+.greviews-title{ font-family:Cinzel,serif; font-size:22px; margin:0 0 6px; }
+.greviews-score{ font-size:20px; margin:0 0 6px; color:#2f2920; }
+.greviews-star{ color:#d6a24a; font-size:24px; }
+.greviews-lead{ margin:0 auto 14px; font-size:15px; color:#4a4237; max-width:460px; }
+.greviews-btns{ display:grid; grid-template-columns:1fr 1fr; gap:10px; max-width:460px; margin:0 auto; }
+.greviews-btn{ display:block; padding:12px 8px; border-radius:12px; border:1px solid #d6a24a; color:#2f2920; text-decoration:none; font-weight:700; font-size:15px; }
+.greviews-btn--write{ background:var(--black); color:var(--gold-2); border-color:var(--black); }

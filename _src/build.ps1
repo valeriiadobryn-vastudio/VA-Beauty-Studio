@@ -76,6 +76,7 @@ foreach ($lang in $langs) {
   $vars['path'] = if ($isMain) { '/' } else { "/$lang/" }
   $vars['redirect_script'] = if ($isMain) { $redirect } else { '' }
   $vars['ga_snippet'] = GaSnippet $vars
+  $vars['rating_fmt'] = if ($lang -eq 'en') { [string]$config.google_rating } else { ([string]$config.google_rating).Replace('.', ',') }
   $outDir = if ($isMain) { $root } else { Join-Path $root $lang }
   foreach ($sid in 'manicure', 'pedicure', 'extensions', 'facial') { $vars["sp_link_$sid"] = "$($vars['path'])$($vars["sp_$($sid)_slug"])/" }
   $vars['guides_footer'] = (PLinks $lang) + ' ' + $(switch ($lang) { 'es' { '<a href="/guias/">Guías de belleza</a>' } 'en' { '<a href="/en/guides/">Beauty guides</a>' } default { '' } })

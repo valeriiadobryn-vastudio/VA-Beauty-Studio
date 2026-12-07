@@ -1,0 +1,31 @@
+{
+  "img": "ai-unas.jpg",
+  "service": "extensions",
+  "date": "2026-12-07",
+  "es": {
+    "slug": "extension-de-unas-tallas-y-cuidados",
+    "title": "Extensión de uñas: tallas S, M, L, precios y cuidados | VA Beauty Studio",
+    "desc": "Cómo elegir la longitud de tus extensiones de uñas (S, M, L), cuánto cuestan en Palma, cada cuánto hacer la corrección y cómo cuidarlas.",
+    "h1": "Extensión de uñas: tallas, precios y cuidados",
+    "lead": "Todo lo que conviene saber antes de tu primera extensión de uñas: qué longitud elegir, cuánto cuesta, cuánto dura y cómo cuidarla en casa.",
+    "body": "<h2>¿Qué longitud elegir?</h2><p>En VA Beauty Studio el precio depende de la longitud: <b>S (0–1)</b>, <b>M (2–3)</b> y <b>L (4)</b>. La talla S es la más natural y cómoda para el día a día, sobre todo si trabajas mucho con las manos o escribes en el teclado. M es el equilibrio entre elegancia y comodidad. L es para quien quiere unas uñas largas y llamativas. Si dudas, la técnica te ayuda a elegir en la cita.</p><h2>Precios en Palma</h2><ul><li>S (0–1): 70 €</li><li>M (2–3): 75 €</li><li>L (4): 80 €</li></ul><p>Los extras se suman aparte: francesa 10 €, cromo o stamping 5 €, nail art a mano 10–15 €.</p><h2>¿Cuánto duran y cada cuánto hacer la corrección?</h2><p>La uña natural crece y la extensión se va desplazando, por eso lo habitual es hacer una corrección cada 3–4 semanas. Así la uña mantiene la forma, el equilibrio y un aspecto cuidado. Si una uña se rompe, la restauración de la forma cuesta desde 10 € según la longitud.</p><h2>Cuidados en casa</h2><ul><li>Usa guantes para fregar y para productos de limpieza.</li><li>No uses las uñas como herramienta para abrir latas o despegar etiquetas.</li><li>Hidrata cutículas y manos a diario con aceite o crema.</li><li>Si algo se levanta, no lo arranques: escríbenos y lo solucionamos.</li></ul><h2>¿Cómo se retiran?</h2><p>La retirada debe hacerse en el salón para no dañar la uña natural. Si prefieres uñas cortas con color duradero, mira la <a href=\"{{link_manicure}}\">manicura con semipermanente</a>. Más información en la página de <a href=\"{{svc_link}}\">extensión de uñas en Palma</a>.</p>",
+    "faq": [
+      ["¿Cuánto cuesta la extensión de uñas en Palma?", "En VA Beauty Studio: talla S (0–1) 70 €, M (2–3) 75 € y L (4) 80 €."],
+      ["¿Cada cuánto hay que hacer la corrección de las extensiones?", "Lo habitual es cada 3–4 semanas, según lo rápido que crezca tu uña natural."],
+      ["¿Qué longitud es la más cómoda?", "La talla S es la más natural y práctica para el día a día; M es un punto intermedio y L es para uñas largas."]
+    ]
+  },
+  "en": {
+    "slug": "nail-extensions-sizes-and-aftercare",
+    "title": "Nail extensions: sizes S, M, L, prices and aftercare | VA Beauty Studio",
+    "desc": "How to choose the length of your nail extensions (S, M, L), what they cost in Palma, how often to have a correction and how to look after them.",
+    "h1": "Nail extensions: sizes, prices and aftercare",
+    "lead": "Everything worth knowing before your first nail extensions: which length to choose, what it costs, how long it lasts and how to care for it at home.",
+    "body": "<h2>Which length should I choose?</h2><p>At VA Beauty Studio the price depends on the length: <b>S (0–1)</b>, <b>M (2–3)</b> and <b>L (4)</b>. Size S is the most natural and comfortable for everyday life, especially if you work a lot with your hands or type on a keyboard. M is the balance between elegance and comfort. L is for long, eye-catching nails. If you are unsure, your nail technician will help you choose at the appointment.</p><h2>Prices in Palma</h2><ul><li>S (0–1): €70</li><li>M (2–3): €75</li><li>L (4): €80</li></ul><p>Extras are added separately: French tips €10, chrome powder or stamping €5, hand-painted nail art €10–15.</p><h2>How long do they last and how often do I need a correction?</h2><p>Your natural nail grows and the extension moves forward with it, so a correction every 3–4 weeks is usual. This keeps the shape, the balance and a neat look. If a nail breaks, shape restoration costs from €10 depending on length.</p><h2>Aftercare at home</h2><ul><li>Wear gloves for washing up and cleaning products.</li><li>Don't use your nails as tools to open cans or peel off labels.</li><li>Moisturise cuticles and hands every day with oil or cream.</li><li>If something lifts, don't pull it off: message us and we'll fix it.</li></ul><h2>How are they removed?</h2><p>Removal should be done at the salon so the natural nail is not damaged. If you prefer short nails with long-lasting colour, see the <a href=\"{{link_manicure}}\">gel polish manicure</a>. More on our <a href=\"{{svc_link}}\">nail extensions in Palma</a> page.</p>",
+    "faq": [
+      ["How much are nail extensions in Palma?", "At VA Beauty Studio: size S (0–1) €70, M (2–3) €75 and L (4) €80."],
+      ["How often do nail extensions need a correction?", "Usually every 3–4 weeks, depending on how fast your natural nail grows."],
+      ["Which length is the most comfortable?", "Size S is the most natural and practical for everyday life; M is in between and L is for long nails."]
+    ]
+  }
+}
