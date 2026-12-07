@@ -1,6 +1,6 @@
 {
   "f_email": "Email (opcional)",
-  "map_show": "Mostrar mapa",
+  "map_show": "Mapa interactivo",
   "map_open": "Abrir en Google Maps",
   "map_note": "El mapa se carga desde Google solo al pulsar el botón.",
   "legal_link": "Aviso legal y privacidad",

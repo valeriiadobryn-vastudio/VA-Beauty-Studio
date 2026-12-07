@@ -334,6 +334,8 @@
   const box = document.getElementById("mapBox");
   const btn = document.getElementById("mapShow");
   if (!box || !btn) return;
+  // Clicking the map picture opens the live map too
+  box.querySelector(".map-static")?.addEventListener("click", () => btn.click());
   btn.addEventListener("click", () => {
     const f = document.createElement("iframe");
     f.src = box.dataset.src;

@@ -1511,3 +1511,21 @@ html[lang="ru"] .langs a[data-lang="ru"]{
   .langs a{ height:32px; }
   .topnav a{ padding:9px 10px; }
 }
+
+/* ===== Map: picture shown at once (no Google cookies); live Google map on click ===== */
+.map-click{ display:block; min-height:0; position:relative; background:#fff; }
+.map-static{
+  display:block; width:100%; height:300px;
+  object-fit:cover; object-position:50% 55%;
+  cursor:pointer;
+}
+.map-click .map-placeholder{ padding:16px 16px 18px; gap:8px; }
+@media (min-width: 900px){
+  .map-static{ height:400px; }
+  .map-click .map-placeholder{
+    position:absolute; left:24px; top:50%; transform:translateY(-50%);
+    background:rgba(255,255,255,.95); border-radius:14px;
+    box-shadow:0 8px 28px rgba(0,0,0,.18);
+    padding:22px 26px; max-width:300px;
+  }
+}
