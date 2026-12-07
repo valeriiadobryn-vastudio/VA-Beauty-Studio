@@ -51,6 +51,8 @@
       // If a live Instagram image fails to load, switch the whole grid to the backup
       if (posts !== BACKUP) img.addEventListener("error", showBackup, { once: true });
       a.appendChild(img);
+      const s = p.sizes || {};
+      a.dataset.large = (s.large && s.large.mediaUrl) || (s.full && s.full.mediaUrl) || img.src;
       if (p.mediaType === "VIDEO") a.classList.add("is-video");
       if (p.mediaType === "CAROUSEL_ALBUM") a.classList.add("is-album");
       grid.appendChild(a);
@@ -80,6 +82,51 @@
       showBackup(); // feed down, slow or over its limit: show our stored photos
     }
   };
+
+  // Photo viewer: tap a photo to see it big; arrows/swipe for next; link to the post on Instagram
+  const L = { uk: ["Закрити", "Назад", "Далі"], es: ["Cerrar", "Anterior", "Siguiente"], en: ["Close", "Previous", "Next"], de: ["Schließen", "Zurück", "Weiter"], ru: ["Закрыть", "Назад", "Далее"] }[(document.documentElement.lang || "es").slice(0, 2)] || ["Close", "Previous", "Next"];
+  let box = null, idx = 0, lastFocus = null;
+  const items = () => Array.from(grid.querySelectorAll(".insta-item"));
+  const show = (i) => {
+    const list = items(); if (!list.length) return;
+    idx = (i + list.length) % list.length;
+    const a = list[idx];
+    box.querySelector("img").src = a.dataset.large || a.querySelector("img").src;
+    box.querySelector("img").alt = a.querySelector("img").alt;
+    box.querySelector(".lb-open").href = a.href;
+  };
+  const close = () => { box.hidden = true; document.body.style.overflow = ""; if (lastFocus) lastFocus.focus(); };
+  const build = () => {
+    box = document.createElement("div");
+    box.className = "lightbox"; box.hidden = true;
+    box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", altText);
+    box.innerHTML = '<img alt=""><button type="button" class="lb-btn lb-close" aria-label="' + L[0] + '">×</button>' +
+      '<button type="button" class="lb-btn lb-prev" aria-label="' + L[1] + '">‹</button><button type="button" class="lb-btn lb-next" aria-label="' + L[2] + '">›</button>' +
+      '<a class="lb-open" target="_blank" rel="noopener">Instagram ›</a>';
+    box.addEventListener("click", (e) => {
+      if (e.target === box || e.target.classList.contains("lb-close")) close();
+      else if (e.target.classList.contains("lb-prev")) show(idx - 1);
+      else if (e.target.classList.contains("lb-next")) show(idx + 1);
+    });
+    let x0 = null;
+    box.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener("touchend", (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(idx + (dx < 0 ? 1 : -1)); x0 = null; });
+    document.addEventListener("keydown", (e) => {
+      if (box.hidden) return;
+      if (e.key === "Escape") close(); else if (e.key === "ArrowLeft") show(idx - 1); else if (e.key === "ArrowRight") show(idx + 1);
+    });
+    document.body.appendChild(box);
+  };
+  grid.addEventListener("click", (e) => {
+    const a = e.target.closest(".insta-item");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    if (!box) build();
+    lastFocus = a;
+    show(items().indexOf(a));
+    box.hidden = false; document.body.style.overflow = "hidden";
+    box.querySelector(".lb-close").focus();
+  });
 
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver((entries) => {

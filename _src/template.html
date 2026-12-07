@@ -84,7 +84,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Lora:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,300..700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Lora:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,300..700&display=swap"></noscript>
-  <link rel="stylesheet" href="/css/style.css?v=17" />
+  <link rel="stylesheet" href="/css/style.css?v=18" />
 {{ga_snippet}}
 </head>
 
@@ -122,6 +122,7 @@
     <!-- HERO -->
     <!-- HERO: compact and selling - headline, price hook, two actions, trust badges -->
     <section class="hero2">
+      <div class="hero2-text">
       <h1 class="hero2-title">{{hero_h1}}</h1>
       <p class="hero2-sub">{{hero_sub}}</p>
       <div class="hero2-cta">
@@ -134,11 +135,14 @@
         <li>🕙 {{hours_short}}</li>
         <li>📍 Carrer Albó 2 · Palma</li>
       </ul>
+      <a class="hero2-rating" href="#reviews"><span class="hero2-stars" aria-hidden="true">★</span> <b>{{rating_fmt}}</b> Google · {{google_reviews}} {{rv_count}}</a>
+      </div>
+      <div class="hero2-media" role="img" aria-label="{{svc3_title}}"></div>
     </section>
 
     <!-- Services slider -->
     <section class="services" id="services">
-      <h2 class="visually-hidden">{{services_heading}}</h2>
+      <h2 class="svc-title">{{services_heading}}</h2>
          <div class="services-wrap">
          <button class="svc-arrow svc-arrow--left" type="button" aria-label="{{prev_label}}">
              ‹
@@ -469,6 +473,6 @@
   <script src="/js/main.js?v=9"></script>
   <script src="/js/hero.js"></script>
   <script src="/js/services.js"></script>
-  <script src="/js/instagram.js?v=3"></script>
+  <script src="/js/instagram.js?v=4"></script>
 </body>
 </html>
