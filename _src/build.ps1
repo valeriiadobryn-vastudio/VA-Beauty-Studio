@@ -49,6 +49,10 @@ function Fill($template, $vars, $name) {
 $config = Read-Text (Join-Path $src 'config.json') | ConvertFrom-Json
 $page   = Read-Text (Join-Path $src 'template.html')
 $thanks = Read-Text (Join-Path $src 'gracias-template.html')
+# Extra pages (price list, gift voucher) in all languages, texts in pages.json
+$xPages = Read-Text (Join-Path $src 'pages.json') | ConvertFrom-Json
+function PPath($l, $id) { $s = $xPages.$id.$l.slug; if ($l -eq 'es') { "/$s/" } else { "/$l/$s/" } }
+function PLinks($l) { "<a href=`"$(PPath $l 'prices')`">$($xPages.prices.$l.nav)</a> <a href=`"$(PPath $l 'gift')`">$($xPages.gift.$l.nav)</a>" }
 
 $allVars = @{}
 foreach ($lang in $langs) {
@@ -65,7 +69,7 @@ foreach ($lang in $langs) {
   $vars['redirect_script'] = if ($isMain) { $redirect } else { '' }
   $outDir = if ($isMain) { $root } else { Join-Path $root $lang }
   foreach ($sid in 'manicure', 'pedicure', 'extensions', 'facial') { $vars["sp_link_$sid"] = "$($vars['path'])$($vars["sp_$($sid)_slug"])/" }
-  $vars['guides_footer'] = switch ($lang) { 'es' { '<a href="/guias/">Guías de belleza</a>' } 'en' { '<a href="/en/guides/">Beauty guides</a>' } default { '' } }
+  $vars['guides_footer'] = (PLinks $lang) + ' ' + $(switch ($lang) { 'es' { '<a href="/guias/">Guías de belleza</a>' } 'en' { '<a href="/en/guides/">Beauty guides</a>' } default { '' } })
 
   Write-Text (Join-Path $outDir 'index.html')   (Fill $page   $vars "$lang/index")
   Write-Text (Join-Path $outDir 'gracias.html') (Fill $thanks $vars "$lang/gracias")
@@ -111,7 +115,9 @@ foreach ($svc in $services) {
     $v['sp_fq2'] = $v[$svc.fq2]; $v['sp_fa2'] = $v[$svc.fa2]
     $v['sp_links'] = (($services | Where-Object { $_.id -ne $id } | ForEach-Object {
       "        <li><a href=`"$(SvcPath $lang $_.id)`">$($v["sp_$($_.id)_h1"])</a></li>" }) +
-      "        <li><a href=`"$($v['path'])#services`">$($v['services_heading'])</a></li>" + $(if ($lang -eq 'es') { "`n        <li><a href=`"/guias/`">Guías de belleza</a></li>" } elseif ($lang -eq 'en') { "`n        <li><a href=`"/en/guides/`">Beauty guides</a></li>" } else { '' })) -join "`n"
+      "        <li><a href=`"$($v['path'])#services`">$($v['services_heading'])</a></li>" +
+      "        <li><a href=`"$(PPath $lang 'prices')`">$($xPages.prices.$lang.nav)</a></li>" +
+      "        <li><a href=`"$(PPath $lang 'gift')`">$($xPages.gift.$lang.nav)</a></li>" + $(if ($lang -eq 'es') { "`n        <li><a href=`"/guias/`">Guías de belleza</a></li>" } elseif ($lang -eq 'en') { "`n        <li><a href=`"/en/guides/`">Beauty guides</a></li>" } else { '' })) -join "`n"
     $out = Join-Path $root ($v['sp_path'].Trim('/') -replace '/', '\')
     Write-Text (Join-Path $out 'index.html') (Fill $svcTpl $v "$lang/$id")
   }
@@ -192,6 +198,49 @@ foreach ($l in $gLangs) {
 }
 $gUrls.Add($gIdx) | Out-Null
 "built guides index"
+
+# Price list and gift voucher pages (guide template), all languages
+$priceOrder = @('1','2','3','4','10','5','6','7','8')
+$priceLink  = @{ '1'='manicure'; '2'='pedicure'; '3'='extensions'; '5'='facial' }
+foreach ($xid in 'prices', 'gift') {
+  $paths = @{}; foreach ($l in $langs) { $paths[$l] = PPath $l $xid }
+  $gUrls.Add($paths) | Out-Null
+  $other = if ($xid -eq 'prices') { 'gift' } else { 'prices' }
+  foreach ($l in $langs) {
+    $t = $xPages.$xid.$l; $v = $allVars[$l].Clone()
+    if ($xid -eq 'prices') {
+      $main = ($priceOrder | ForEach-Object {
+        $lnk = if ($priceLink.ContainsKey($_)) { "<p class=`"price-more`"><a href=`"$(SvcPath $l $priceLink[$_])`">$($v["sp_$($priceLink[$_])_h1"]) ›</a></p>" } else { '' }
+        "<section class=`"price-block`"><h2>$($v["svc$($_)_title"]) <span class=`"price-from`">$($v["svc$($_)_price"])</span></h2><ul>$($v["svc$($_)_list"])</ul>$lnk</section>" }) -join "`n"
+      $img = 'work-unas-rojas.jpg'
+    } else {
+      $wa = "https://wa.me/34684301949?text=$([uri]::EscapeDataString($t.wa))"
+      $ideas = @("$($v['svc1_title']) — $($v['svc1_price'])", "$($v['svc2_title']) — $($v['svc2_price'])", "$($v['svc3_title']) — $($v['svc3_price'])", $t.combo, $t.any)
+      $main = "<h2>$(Esc $t.how)</h2><ol>$(($t.steps | ForEach-Object { "<li>$(Esc $_)</li>" }) -join '')</ol>" +
+              "<h2>$(Esc $t.ideas)</h2><ul>$(($ideas | ForEach-Object { "<li>$_</li>" }) -join '')</ul>" +
+              "<p class=`"gift-cta`"><a class=`"hero2-btn hero2-btn--wa`" href=`"$wa`" target=`"_blank`" rel=`"noopener`"><img src=`"/img/whatsapp-64.png`" width=`"22`" height=`"22`" alt=`"`" aria-hidden=`"true`"><span>$(Esc $t.button)</span></a></p>"
+      $img = 'ai-manicura.jpg'
+    }
+    $faqHtml = ($t.faq | ForEach-Object { "<details><summary>$(Esc $_[0])</summary><p>$(Esc $_[1])</p></details>" }) -join "`n"
+    $url = "https://vabeauty.studio$($paths[$l])"
+    $ld = [ordered]@{ '@context'='https://schema.org'; '@graph'=@(
+      [ordered]@{ '@type'='WebPage'; name=$t.h1; description=$t.desc; inLanguage=$l; url=$url; about=[ordered]@{ '@id'='https://vabeauty.studio/#salon' } },
+      [ordered]@{ '@type'='FAQPage'; mainEntity=@($t.faq | ForEach-Object { [ordered]@{ '@type'='Question'; name=$_[0]; acceptedAnswer=[ordered]@{ '@type'='Answer'; text=$_[1] } } }) },
+      [ordered]@{ '@type'='BreadcrumbList'; itemListElement=@(
+        [ordered]@{ '@type'='ListItem'; position=1; name=$v['sp_home']; item="https://vabeauty.studio$($v['path'])" },
+        [ordered]@{ '@type'='ListItem'; position=2; name=$t.h1; item=$url }) }
+    ) }
+    $v['g_title'] = Esc $t.title; $v['g_desc'] = Esc $t.desc; $v['g_h1'] = Esc $t.h1; $v['g_lead'] = Esc $t.lead
+    $v['g_path'] = $paths[$l]; $v['g_img'] = $img; $v['g_ogtype'] = 'website'
+    $v['g_alternates'] = GAlts $paths; $v['g_switcher'] = GSwitch $paths
+    $v['g_ld'] = ($ld | ConvertTo-Json -Depth 8)
+    $v['g_index'] = $paths[$l]; $v['g_guides'] = Esc $t.h1; $v['g_crumb'] = ''
+    $v['g_main'] = "      <div class=`"guide-body xpage-body xpage-$xid`">$main</div>`n      <section class=`"faq guide-faq`"><h2 class=`"faq-title`">$($v['faq_title'])</h2>`n$faqHtml`n      </section>"
+    $v['g_more'] = "    <section class=`"sp-other`">`n      <ul>`n        <li><a href=`"$(PPath $l $other)`">$($xPages.$other.$l.nav)</a></li>`n        <li><a href=`"$($v['path'])#services`">$($v['services_heading'])</a></li>`n      </ul>`n    </section>"
+    Write-Text (Join-Path $root (($paths[$l].Trim('/') -replace '/', '\') + '\index.html')) (Fill $gTpl $v "$l/$xid")
+  }
+  "built page: $xid"
+}
 
 # Legal notice + privacy page (Spanish) from config.json owner details
 $legalVars = @{ 'legal_date' = (Get-Date -Format 'dd/MM/yyyy') }

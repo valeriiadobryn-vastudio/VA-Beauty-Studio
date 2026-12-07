@@ -1551,3 +1551,11 @@ html[lang="ru"] .langs a[data-lang="ru"]{
   .contact-left{ flex-direction:column; gap:10px; }
   .contact-logo{ width:120px; height:120px; }
 }
+
+/* ===== Price list + gift voucher pages ===== */
+.xpage-prices .price-block{ background:#faf6ee; border:1px solid rgba(214,162,74,.35); border-radius:14px; padding:14px 16px 6px; margin:0 0 14px; }
+.xpage-prices .price-block h2{ margin:0 0 8px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:6px 12px; }
+.xpage-prices .price-from{ font-size:16px; color:#8a5a12; font-weight:700; white-space:nowrap; }
+.xpage-prices .price-more{ margin:0 0 8px; font-size:14px; }
+.gift-cta{ margin:18px 0 6px; text-align:center; }
+.gift-cta .hero2-btn{ display:inline-flex; align-items:center; gap:8px; text-decoration:none; }

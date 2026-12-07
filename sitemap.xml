@@ -320,4 +320,104 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://vabeauty.studio/guias/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://vabeauty.studio/guias/"/>
   </url>
+  <url>
+    <loc>https://vabeauty.studio/de/preise/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vabeauty.studio/de/preise/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vabeauty.studio/en/prices/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vabeauty.studio/precios/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vabeauty.studio/ru/tseny/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://vabeauty.studio/uk/tsiny/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vabeauty.studio/precios/"/>
+  </url>
+  <url>
+    <loc>https://vabeauty.studio/en/prices/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vabeauty.studio/de/preise/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vabeauty.studio/en/prices/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vabeauty.studio/precios/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vabeauty.studio/ru/tseny/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://vabeauty.studio/uk/tsiny/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vabeauty.studio/precios/"/>
+  </url>
+  <url>
+    <loc>https://vabeauty.studio/precios/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vabeauty.studio/de/preise/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vabeauty.studio/en/prices/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vabeauty.studio/precios/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vabeauty.studio/ru/tseny/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://vabeauty.studio/uk/tsiny/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vabeauty.studio/precios/"/>
+  </url>
+  <url>
+    <loc>https://vabeauty.studio/ru/tseny/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vabeauty.studio/de/preise/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vabeauty.studio/en/prices/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vabeauty.studio/precios/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vabeauty.studio/ru/tseny/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://vabeauty.studio/uk/tsiny/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vabeauty.studio/precios/"/>
+  </url>
+  <url>
+    <loc>https://vabeauty.studio/uk/tsiny/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vabeauty.studio/de/preise/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vabeauty.studio/en/prices/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vabeauty.studio/precios/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vabeauty.studio/ru/tseny/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://vabeauty.studio/uk/tsiny/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vabeauty.studio/precios/"/>
+  </url>
+  <url>
+    <loc>https://vabeauty.studio/de/gutschein/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vabeauty.studio/de/gutschein/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vabeauty.studio/en/gift-voucher/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vabeauty.studio/tarjeta-regalo/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vabeauty.studio/ru/podarochnyy-sertifikat/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://vabeauty.studio/uk/podarunkovyi-sertyfikat/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vabeauty.studio/tarjeta-regalo/"/>
+  </url>
+  <url>
+    <loc>https://vabeauty.studio/en/gift-voucher/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vabeauty.studio/de/gutschein/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vabeauty.studio/en/gift-voucher/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vabeauty.studio/tarjeta-regalo/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vabeauty.studio/ru/podarochnyy-sertifikat/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://vabeauty.studio/uk/podarunkovyi-sertyfikat/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vabeauty.studio/tarjeta-regalo/"/>
+  </url>
+  <url>
+    <loc>https://vabeauty.studio/tarjeta-regalo/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vabeauty.studio/de/gutschein/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vabeauty.studio/en/gift-voucher/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vabeauty.studio/tarjeta-regalo/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vabeauty.studio/ru/podarochnyy-sertifikat/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://vabeauty.studio/uk/podarunkovyi-sertyfikat/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vabeauty.studio/tarjeta-regalo/"/>
+  </url>
+  <url>
+    <loc>https://vabeauty.studio/ru/podarochnyy-sertifikat/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vabeauty.studio/de/gutschein/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vabeauty.studio/en/gift-voucher/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vabeauty.studio/tarjeta-regalo/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vabeauty.studio/ru/podarochnyy-sertifikat/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://vabeauty.studio/uk/podarunkovyi-sertyfikat/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vabeauty.studio/tarjeta-regalo/"/>
+  </url>
+  <url>
+    <loc>https://vabeauty.studio/uk/podarunkovyi-sertyfikat/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="de" href="https://vabeauty.studio/de/gutschein/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vabeauty.studio/en/gift-voucher/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://vabeauty.studio/tarjeta-regalo/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vabeauty.studio/ru/podarochnyy-sertifikat/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://vabeauty.studio/uk/podarunkovyi-sertyfikat/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://vabeauty.studio/tarjeta-regalo/"/>
+  </url>
 </urlset>

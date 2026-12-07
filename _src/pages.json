@@ -1,0 +1,166 @@
+{
+  "prices": {
+    "uk": {
+      "slug": "tsiny",
+      "nav": "Ціни",
+      "title": "Ціни: манікюр, педикюр, нарощування нігтів і догляд за обличчям у Пальмі | VA Beauty Studio",
+      "desc": "Повний прайс VA Beauty Studio в Пальмі (Ponent): манікюр від 35 €, апаратний педикюр від 55 €, нарощування від 70 €, догляд за обличчям від 55 €.",
+      "h1": "Ціни",
+      "lead": "Повний прайс VA Beauty Studio, Carrer Albó 2, Пальма. Ціни в євро.",
+      "faq": [
+        ["Скільки коштує манікюр у VA Beauty Studio?", "Манікюр без покриття — 35 € для жінок і 40 € для чоловіків. Манікюр з гель-лаком — 60 €."],
+        ["Скільки коштує педикюр?", "Апаратний педикюр без покриття — 55 € для жінок і 65 € для чоловіків. Педикюр зі звичайним лаком — 60 €, з гель-лаком — 65 €."],
+        ["Скільки коштує нарощування нігтів?", "Нарощування нігтів: S (0–1) — 70 €, M (2–3) — 75 €, L (4) — 80 €."]
+      ]
+    },
+    "es": {
+      "slug": "precios",
+      "nav": "Precios",
+      "title": "Precios: manicura, pedicura, uñas y tratamientos faciales en Palma | VA Beauty Studio",
+      "desc": "Lista de precios de VA Beauty Studio en Palma (Ponent): manicura desde 35 €, pedicura técnica desde 55 €, extensión de uñas desde 70 €, faciales desde 55 €.",
+      "h1": "Precios",
+      "lead": "Lista de precios completa de VA Beauty Studio, Carrer Albó 2, Palma. Precios en euros.",
+      "faq": [
+        ["¿Cuánto cuesta una manicura en VA Beauty Studio?", "La manicura sin esmalte cuesta 35 € para mujer y 40 € para hombre. Con esmalte semipermanente, 60 €."],
+        ["¿Cuánto cuesta una pedicura?", "La pedicura técnica sin esmalte cuesta 55 € para mujer y 65 € para hombre. Con esmalte tradicional, 60 €; con semipermanente, 65 €."],
+        ["¿Cuánto cuesta la extensión de uñas?", "Extensión de uñas: S (0–1) 70 €, M (2–3) 75 €, L (4) 80 €."]
+      ]
+    },
+    "en": {
+      "slug": "prices",
+      "nav": "Prices",
+      "title": "Prices: manicure, pedicure, nail extensions and facials in Palma | VA Beauty Studio",
+      "desc": "Full price list of VA Beauty Studio in Palma (Ponent): manicure from €35, machine pedicure from €55, nail extensions from €70, facials from €55.",
+      "h1": "Prices",
+      "lead": "Full price list of VA Beauty Studio, Carrer Albó 2, Palma. Prices in euros.",
+      "faq": [
+        ["How much is a manicure at VA Beauty Studio?", "A manicure without polish costs €35 for women and €40 for men. With gel polish it costs €60."],
+        ["How much is a pedicure?", "A machine pedicure without polish costs €55 for women and €65 for men. With regular polish €60, with gel polish €65."],
+        ["How much are nail extensions?", "Nail extensions: S (0–1) €70, M (2–3) €75, L (4) €80."]
+      ]
+    },
+    "de": {
+      "slug": "preise",
+      "nav": "Preise",
+      "title": "Preise: Maniküre, Pediküre, Nagelverlängerung und Gesichtsbehandlungen in Palma | VA Beauty Studio",
+      "desc": "Preisliste von VA Beauty Studio in Palma (Ponent): Maniküre ab 35 €, apparative Pediküre ab 55 €, Nagelverlängerung ab 70 €, Gesichtsbehandlungen ab 55 €.",
+      "h1": "Preise",
+      "lead": "Vollständige Preisliste von VA Beauty Studio, Carrer Albó 2, Palma. Preise in Euro.",
+      "faq": [
+        ["Was kostet eine Maniküre bei VA Beauty Studio?", "Eine Maniküre ohne Lack kostet 35 € für Damen und 40 € für Herren. Mit Gellack kostet sie 60 €."],
+        ["Was kostet eine Pediküre?", "Eine apparative Pediküre ohne Lack kostet 55 € für Damen und 65 € für Herren. Mit normalem Lack 60 €, mit Gellack 65 €."],
+        ["Was kostet eine Nagelverlängerung?", "Nagelverlängerung: S (0–1) 70 €, M (2–3) 75 €, L (4) 80 €."]
+      ]
+    },
+    "ru": {
+      "slug": "tseny",
+      "nav": "Цены",
+      "title": "Цены: маникюр, педикюр, наращивание ногтей и уход за лицом в Пальме | VA Beauty Studio",
+      "desc": "Полный прайс VA Beauty Studio в Пальме (Ponent): маникюр от 35 €, аппаратный педикюр от 55 €, наращивание от 70 €, уход за лицом от 55 €.",
+      "h1": "Цены",
+      "lead": "Полный прайс VA Beauty Studio, Carrer Albó 2, Пальма. Цены в евро.",
+      "faq": [
+        ["Сколько стоит маникюр в VA Beauty Studio?", "Маникюр без покрытия — 35 € для женщин и 40 € для мужчин. Маникюр с гель-лаком — 60 €."],
+        ["Сколько стоит педикюр?", "Аппаратный педикюр без покрытия — 55 € для женщин и 65 € для мужчин. С обычным лаком — 60 €, с гель-лаком — 65 €."],
+        ["Сколько стоит наращивание ногтей?", "Наращивание ногтей: S (0–1) — 70 €, M (2–3) — 75 €, L (4) — 80 €."]
+      ]
+    }
+  },
+  "gift": {
+    "uk": {
+      "slug": "podarunkovyi-sertyfikat",
+      "nav": "Подарунковий сертифікат",
+      "title": "Подарунковий сертифікат на манікюр, педикюр або догляд за обличчям у Пальмі | VA Beauty Studio",
+      "desc": "Подаруйте сертифікат VA Beauty Studio в Пальмі: на будь-яку послугу або суму — манікюр, педикюр, догляд за обличчям. Замовлення у WhatsApp.",
+      "h1": "Подарунковий сертифікат",
+      "lead": "Догляд у подарунок: на Різдво, день народження або просто так.",
+      "how": "Як це працює",
+      "steps": ["Напишіть нам у WhatsApp, яку послугу або суму ви хочете подарувати.", "Ми підготуємо сертифікат з ім'ям отримувача.", "Отримувач сам записується на зручний час."],
+      "ideas": "Ідеї для подарунка",
+      "combo": "Манікюр + педикюр з гель-лаком — 125 €",
+      "any": "Будь-яка сума на ваш вибір",
+      "button": "Замовити сертифікат у WhatsApp",
+      "wa": "Добрий день! Хочу замовити подарунковий сертифікат.",
+      "faq": [
+        ["Як купити подарунковий сертифікат?", "Напишіть нам у WhatsApp на +34 684 301 949 або запитайте в салоні на Carrer Albó 2, Пальма."],
+        ["Чи можна обрати суму?", "Так. Можна подарувати конкретну послугу або будь-яку суму."]
+      ]
+    },
+    "es": {
+      "slug": "tarjeta-regalo",
+      "nav": "Tarjeta regalo",
+      "title": "Tarjeta regalo de manicura, pedicura o facial en Palma | VA Beauty Studio",
+      "desc": "Regala una tarjeta de VA Beauty Studio en Palma: cualquier servicio o importe — manicura, pedicura, tratamiento facial. Pídela por WhatsApp.",
+      "h1": "Tarjeta regalo",
+      "lead": "Un momento de belleza como regalo: para Navidad, un cumpleaños o porque sí.",
+      "how": "Cómo funciona",
+      "steps": ["Escríbenos por WhatsApp y dinos el servicio o el importe que quieres regalar.", "Preparamos la tarjeta con el nombre de la persona.", "La persona reserva su cita cuando le venga bien."],
+      "ideas": "Ideas de regalo",
+      "combo": "Manicura + pedicura con semipermanente — 125 €",
+      "any": "Cualquier importe que elijas",
+      "button": "Pedir tarjeta regalo por WhatsApp",
+      "wa": "¡Hola! Quiero pedir una tarjeta regalo.",
+      "faq": [
+        ["¿Cómo compro una tarjeta regalo?", "Escríbenos por WhatsApp al +34 684 301 949 o pregunta en el salón, Carrer Albó 2, Palma."],
+        ["¿Puedo elegir el importe?", "Sí. Puedes regalar un servicio concreto o el importe que quieras."]
+      ]
+    },
+    "en": {
+      "slug": "gift-voucher",
+      "nav": "Gift voucher",
+      "title": "Gift voucher for manicure, pedicure or facial in Palma | VA Beauty Studio",
+      "desc": "Give a VA Beauty Studio gift voucher in Palma: any service or amount — manicure, pedicure, facial. Order on WhatsApp.",
+      "h1": "Gift voucher",
+      "lead": "A beauty treatment as a present: for Christmas, a birthday or just because.",
+      "how": "How it works",
+      "steps": ["Message us on WhatsApp with the service or amount you want to give.", "We prepare the voucher with the recipient's name.", "The recipient books a time that suits them."],
+      "ideas": "Gift ideas",
+      "combo": "Manicure + pedicure with gel polish — €125",
+      "any": "Any amount you choose",
+      "button": "Order a voucher on WhatsApp",
+      "wa": "Hello! I'd like to order a gift voucher.",
+      "faq": [
+        ["How do I buy a gift voucher?", "Message us on WhatsApp at +34 684 301 949 or ask in the salon at Carrer Albó 2, Palma."],
+        ["Can I choose the amount?", "Yes. You can give a specific service or any amount you like."]
+      ]
+    },
+    "de": {
+      "slug": "gutschein",
+      "nav": "Gutschein",
+      "title": "Gutschein für Maniküre, Pediküre oder Gesichtsbehandlung in Palma | VA Beauty Studio",
+      "desc": "Verschenken Sie einen Gutschein von VA Beauty Studio in Palma: jede Behandlung oder jeder Betrag — Maniküre, Pediküre, Gesichtsbehandlung. Bestellung per WhatsApp.",
+      "h1": "Gutschein",
+      "lead": "Eine Beauty-Behandlung als Geschenk: zu Weihnachten, zum Geburtstag oder einfach so.",
+      "how": "So funktioniert es",
+      "steps": ["Schreiben Sie uns per WhatsApp, welche Behandlung oder welchen Betrag Sie verschenken möchten.", "Wir bereiten den Gutschein mit dem Namen der beschenkten Person vor.", "Die beschenkte Person bucht einen passenden Termin."],
+      "ideas": "Geschenkideen",
+      "combo": "Maniküre + Pediküre mit Gellack — 125 €",
+      "any": "Jeder Betrag nach Wahl",
+      "button": "Gutschein per WhatsApp bestellen",
+      "wa": "Hallo! Ich möchte einen Gutschein bestellen.",
+      "faq": [
+        ["Wie kaufe ich einen Gutschein?", "Schreiben Sie uns per WhatsApp an +34 684 301 949 oder fragen Sie im Salon, Carrer Albó 2, Palma."],
+        ["Kann ich den Betrag wählen?", "Ja. Sie können eine bestimmte Behandlung oder einen beliebigen Betrag verschenken."]
+      ]
+    },
+    "ru": {
+      "slug": "podarochnyy-sertifikat",
+      "nav": "Подарочный сертификат",
+      "title": "Подарочный сертификат на маникюр, педикюр или уход за лицом в Пальме | VA Beauty Studio",
+      "desc": "Подарите сертификат VA Beauty Studio в Пальме: на любую услугу или сумму — маникюр, педикюр, уход за лицом. Заказ в WhatsApp.",
+      "h1": "Подарочный сертификат",
+      "lead": "Уход в подарок: на Рождество, день рождения или просто так.",
+      "how": "Как это работает",
+      "steps": ["Напишите нам в WhatsApp, какую услугу или сумму вы хотите подарить.", "Мы подготовим сертификат с именем получателя.", "Получатель сам записывается на удобное время."],
+      "ideas": "Идеи для подарка",
+      "combo": "Маникюр + педикюр с гель-лаком — 125 €",
+      "any": "Любая сумма на ваш выбор",
+      "button": "Заказать сертификат в WhatsApp",
+      "wa": "Здравствуйте! Хочу заказать подарочный сертификат.",
+      "faq": [
+        ["Как купить подарочный сертификат?", "Напишите нам в WhatsApp на +34 684 301 949 или спросите в салоне на Carrer Albó 2, Пальма."],
+        ["Можно ли выбрать сумму?", "Да. Можно подарить конкретную услугу или любую сумму."]
+      ]
+    }
+  }
+}
