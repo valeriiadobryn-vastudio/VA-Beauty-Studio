@@ -90,7 +90,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/style.css?v=8" />
 </head>
 
 <body>
@@ -99,16 +99,20 @@
       <div class="logo" aria-hidden="true">VA</div>
       <div class="brand-text"><div class="brand-title">BEAUTY STUDIO</div></div>
     </a>
-    <details class="lang">
-      <summary aria-label="Language">EN</summary>
-      <nav class="lang-menu" aria-label="Language">
-        <a href="/uk/" hreflang="uk" lang="uk" data-lang="uk">UA · Українська</a>
-        <a href="/guias/pedicura-tecnica-que-es/" hreflang="es" lang="es" data-lang="es">ES · Español</a>
-        <a href="/en/guides/machine-pedicure-what-is-it/" hreflang="en" lang="en" data-lang="en">EN · English</a>
-        <a href="/de/" hreflang="de" lang="de" data-lang="de">DE · Deutsch</a>
-        <a href="/ru/" hreflang="ru" lang="ru" data-lang="ru">RU · Русский</a>
-      </nav>
-    </details>
+    <nav class="langs" aria-label="Language">
+        <a href="/uk/" hreflang="uk" lang="uk" data-lang="uk" title="Українська"><span class="flag flag-uk" aria-hidden="true"></span><span class="visually-hidden">Українська</span></a>
+        <a href="/guias/pedicura-tecnica-que-es/" hreflang="es" lang="es" data-lang="es" title="Español"><span class="flag flag-es" aria-hidden="true"></span><span class="visually-hidden">Español</span></a>
+        <a href="/en/guides/machine-pedicure-what-is-it/" hreflang="en" lang="en" data-lang="en" title="English"><span class="flag flag-en" aria-hidden="true"></span><span class="visually-hidden">English</span></a>
+        <a href="/de/" hreflang="de" lang="de" data-lang="de" title="Deutsch"><span class="flag flag-de" aria-hidden="true"></span><span class="visually-hidden">Deutsch</span></a>
+        <a href="/ru/" hreflang="ru" lang="ru" data-lang="ru" title="Русский"><span class="flag flag-ru" aria-hidden="true"></span><span class="visually-hidden">Русский</span></a>
+    </nav>
+    <nav class="topnav" aria-label="Menu">
+      <a href="/en/#services">Services</a>
+      <a href="/en/#gallery">Our work</a>
+      <a href="/en/#faq">FAQ</a>
+      <a href="/en/#contact">Contact</a>
+      <a class="topnav-book" href="/en/?book=">Book</a>
+    </nav>
   </header>
 
   <main class="page sp-page guide-page" id="top">
@@ -170,6 +174,6 @@
     </a>
     <a class="bottom-btn bottom-btn--accent" href="tel:+34684301949">CALL</a>
   </div>
-  <script src="/js/main.js" defer></script>
+  <script src="/js/main.js?v=8" defer></script>
 </body>
 </html>

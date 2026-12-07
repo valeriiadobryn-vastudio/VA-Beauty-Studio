@@ -273,7 +273,7 @@
   }
 
   // ===== Language switcher =====
-  const langBox = document.querySelector(".lang");
+  const langBox = document.querySelector(".langs");
   if (langBox) {
     const current = document.documentElement.lang;
     langBox.querySelectorAll("a[data-lang]").forEach((a) => {

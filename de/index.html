@@ -83,7 +83,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Lora:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,300..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/style.css?v=8" />
 </head>
 
 <body>
@@ -97,36 +97,24 @@
     </div>
   </a>
 
-  <!-- Language switcher -->
-  <details class="lang">
-    <summary aria-label="Sprache">DE</summary>
-    <nav class="lang-menu" aria-label="Sprache">
-      <a href="/uk/" hreflang="uk" lang="uk" data-lang="uk">UA · Українська</a>
-      <a href="/" hreflang="es" lang="es" data-lang="es">ES · Español</a>
-      <a href="/en/" hreflang="en" lang="en" data-lang="en">EN · English</a>
-      <a href="/de/" hreflang="de" lang="de" data-lang="de">DE · Deutsch</a>
-      <a href="/ru/" hreflang="ru" lang="ru" data-lang="ru">RU · Русский</a>
-    </nav>
-  </details>
+  <!-- Languages: flags -->
+  <nav class="langs" aria-label="Sprache">
+    <a href="/uk/" hreflang="uk" lang="uk" data-lang="uk" title="Українська"><span class="flag flag-uk" aria-hidden="true"></span><span class="visually-hidden">Українська</span></a>
+    <a href="/" hreflang="es" lang="es" data-lang="es" title="Español"><span class="flag flag-es" aria-hidden="true"></span><span class="visually-hidden">Español</span></a>
+    <a href="/en/" hreflang="en" lang="en" data-lang="en" title="English"><span class="flag flag-en" aria-hidden="true"></span><span class="visually-hidden">English</span></a>
+    <a href="/de/" hreflang="de" lang="de" data-lang="de" title="Deutsch"><span class="flag flag-de" aria-hidden="true"></span><span class="visually-hidden">Deutsch</span></a>
+    <a href="/ru/" hreflang="ru" lang="ru" data-lang="ru" title="Русский"><span class="flag flag-ru" aria-hidden="true"></span><span class="visually-hidden">Русский</span></a>
+  </nav>
 
-  <!-- Right: burger + dropdown -->
-  <div class="burger-wrap burger-wrap--right">
-    <button class="icon-btn" id="burgerBtn" aria-label="Menü öffnen" aria-expanded="false" aria-controls="burgerMenu">
-      <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
-    </button>
-
-    <nav class="burger-menu burger-menu--right" id="burgerMenu" aria-label="Menü" hidden>
-      <a class="burger-link" href="#top" data-menu-close>Startseite</a>
-      <a class="burger-link" href="#services" data-menu-close>Leistungen</a>
-      <a class="burger-link" href="#gallery" data-menu-close>Unsere Arbeiten</a>
-      <a class="burger-link" href="#faq" data-menu-close>Fragen und Antworten</a>
-      <a class="burger-link" href="#contact" data-menu-close>Kontakt</a>
-      <button class="burger-link burger-link--btn" type="button" data-open-modal data-menu-close>
-        Online-Termin
-      </button>
-    </nav>
-    </div>
-   </header>
+  <!-- Menu across the top -->
+  <nav class="topnav" aria-label="Menü">
+    <a href="#services">Leistungen</a>
+    <a href="#gallery">Arbeiten</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Kontakt</a>
+    <button class="topnav-book" type="button" data-open-modal>Termin buchen</button>
+  </nav>
+  </header>
 
   <main class="page" id="top">
     <!-- HERO -->
@@ -465,7 +453,7 @@
   <!-- WhatsApp texts in this page's language (used by main.js) -->
   <div hidden id="waTexts" data-hello="Hallo! Ich möchte einen Termin buchen." data-intro="Hallo! Ich möchte einen Termin buchen:" data-missing="Wählen Sie Leistung, Datum und Uhrzeit oder schreiben Sie uns einfach per WhatsApp."></div>
 
-  <script src="/js/main.js"></script>
+  <script src="/js/main.js?v=8"></script>
   <script src="/js/hero.js"></script>
   <script src="/js/services.js"></script>
   <script src="/js/instagram.js?v=3"></script>

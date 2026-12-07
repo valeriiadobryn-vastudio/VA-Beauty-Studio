@@ -81,6 +81,9 @@ $services = @(
   @{ id='facial';     n='7'; es='Tratamientos faciales'; book=''; img='limpieza.jpg'; min=55; fq='sp_facial_fq'; fa='sp_facial_fa'; fq2='faq_q9'; fa2='faq_a9'; multi=@('7','6','8','5') }
 )
 $langName = @{ uk='UA · Українська'; es='ES · Español'; en='EN · English'; de='DE · Deutsch'; ru='RU · Русский' }
+$langNative = @{ uk='Українська'; es='Español'; en='English'; de='Deutsch'; ru='Русский' }
+# One flag link of the language switcher (RU shows letters, no flag)
+function LangA($l, $href) { "        <a href=`"$href`" hreflang=`"$l`" lang=`"$l`" data-lang=`"$l`" title=`"$($langNative[$l])`"><span class=`"flag flag-$l`" aria-hidden=`"true`"></span><span class=`"visually-hidden`">$($langNative[$l])</span></a>" }
 $svcTpl = Read-Text (Join-Path $src 'service-template.html')
 $svcUrls = New-Object System.Collections.Generic.List[object]
 function SvcPath($l, $id) { $s = $allVars[$l]["sp_$($id)_slug"]; if ($l -eq 'es') { "/$s/" } else { "/$l/$s/" } }
@@ -93,7 +96,7 @@ foreach ($svc in $services) {
     $v = $allVars[$lang].Clone()
     $v['sp_path']        = SvcPath $lang $id
     $v['sp_alternates']  = $alts
-    $v['sp_switcher']    = ($langs | ForEach-Object { "        <a href=`"$(SvcPath $_ $id)`" hreflang=`"$_`" lang=`"$_`" data-lang=`"$_`">$($langName[$_])</a>" }) -join "`n"
+    $v['sp_switcher']    = ($langs | ForEach-Object { LangA $_ (SvcPath $_ $id) }) -join "`n"
     $v['sp_title']       = $v["sp_$($id)_title"]
     $v['sp_desc']        = $v["sp_$($id)_desc"]
     $v['sp_h1']          = $v["sp_$($id)_h1"]
@@ -134,7 +137,7 @@ $gTpl = Read-Text (Join-Path $src 'guide-template.html')
 $gUrls = New-Object System.Collections.Generic.List[object]
 function Esc($s) { [Net.WebUtility]::HtmlEncode($s) }
 function GSwitch($paths) {
-  ($langs | ForEach-Object { $h = if ($paths.ContainsKey($_)) { $paths[$_] } else { $allVars[$_]['path'] }; "        <a href=`"$h`" hreflang=`"$_`" lang=`"$_`" data-lang=`"$_`">$($langName[$_])</a>" }) -join "`n"
+  ($langs | ForEach-Object { $h = if ($paths.ContainsKey($_)) { $paths[$_] } else { $allVars[$_]['path'] }; LangA $_ $h }) -join "`n"
 }
 function GAlts($paths) {
   $a = ($paths.Keys | Sort-Object | ForEach-Object { "  <link rel=`"alternate`" hreflang=`"$_`" href=`"https://vabeauty.studio$($paths[$_])`" />" }) -join "`n"

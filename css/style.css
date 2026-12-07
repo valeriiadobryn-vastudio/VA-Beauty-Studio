@@ -1419,3 +1419,76 @@ h2.contact-title{ margin:0 0 6px; line-height:1.3; }
 .guide-card em{ font-style:normal; font-size:14px; font-weight:700; color:#8a5a12; }
 .site-footer a + a{ margin-left:14px; }
 @media (min-width:768px){ .guide-list{ grid-template-columns:1fr 1fr; } }
+
+/* ===== Header: flags for languages + menu across the top ===== */
+.topbar{ flex-wrap:wrap; row-gap:4px; }
+.langs{ margin-left:auto; display:flex; align-items:center; gap:4px; }
+.langs a{
+  display:grid; place-items:center;
+  width:30px; height:30px; border-radius:8px;
+  opacity:.72; transition:opacity .15s, background .15s;
+}
+.langs a:hover, .langs a:focus-visible{ opacity:1; background:rgba(255,255,255,.08); }
+html[lang="uk"] .langs a[data-lang="uk"], html[lang="es"] .langs a[data-lang="es"],
+html[lang="en"] .langs a[data-lang="en"], html[lang="de"] .langs a[data-lang="de"],
+html[lang="ru"] .langs a[data-lang="ru"]{
+  opacity:1; background:rgba(214,162,74,.22); box-shadow:inset 0 0 0 1.5px var(--gold);
+}
+.flag{
+  display:block; width:22px; height:15px; border-radius:2px;
+  background:center / cover no-repeat;
+  box-shadow:0 0 0 1px rgba(255,255,255,.22);
+}
+.flag-uk{ background-image:url(/img/flags/uk.svg); }
+.flag-es{ background-image:url(/img/flags/es.svg); }
+.flag-en{ background-image:url(/img/flags/en.svg); }
+.flag-de{ background-image:url(/img/flags/de.svg); }
+.flag-ru{ display:grid; place-items:center; background:rgba(255,255,255,.12); }
+.flag-ru::before{ content:"RU"; font:800 9.5px/1 var(--font); letter-spacing:.05em; color:var(--gold-2); }
+
+.topnav{
+  order:3; flex:1 0 100%;
+  display:flex; align-items:center; gap:2px;
+  overflow-x:auto; scrollbar-width:none;
+  margin:0 -12px; padding:0 12px 2px;
+}
+.topnav::-webkit-scrollbar{ display:none; }
+.topnav > :first-child{ margin-left:auto; }
+.topnav > :last-child, .topnav > a:nth-last-child(2){ margin-right:auto; }
+.topnav a, .topnav-book{
+  flex:0 0 auto; white-space:nowrap;
+  color:#fff; text-decoration:none;
+  font-family:var(--font); font-weight:700; font-size:14px; line-height:1;
+  padding:8px 10px; border-radius:999px;
+}
+.topnav a:hover, .topnav a:focus-visible{ background:rgba(255,255,255,.1); color:var(--gold-2); }
+.topnav .topnav-book{ display:none; background:var(--gold); color:#111; border:0; cursor:pointer; }
+.topnav .topnav-book:hover{ background:var(--gold-2); color:#111; }
+/* The bottom bar already has Book on phones; show the button in the menu from tablets up */
+@media (min-width: 600px){
+  .topnav .topnav-book{ display:inline-block; margin-left:8px; }
+  .topnav > a:nth-last-child(2){ margin-right:0; }
+}
+/* Laptop: one row - logo, menu, flags */
+@media (min-width: 900px){
+  .topbar{ flex-wrap:nowrap; }
+  .topnav{ order:2; flex:0 1 auto; margin:0 auto; padding:0; }
+  .langs{ order:3; margin-left:0; }
+  .topnav a, .topnav-book{ font-size:15px; padding:9px 14px; }
+}
+/* Sections are not hidden under the sticky header when jumped to */
+#services, #gallery, #faq, #contact{ scroll-margin-top:96px; }
+/* Logo and flags share one row on phones */
+.topbar > .brand{ flex:1 1 0; min-width:0; }
+@media (max-width: 899px){
+  .langs{ gap:2px; }
+  .langs a{ width:28px; }
+}
+@media (max-width: 420px){
+  .topbar .brand{ gap:8px; }
+  .topbar .brand-title{ font-size:14px; letter-spacing:.02em; }
+  .topbar .logo{ width:30px; height:30px; font-size:14px; }
+}
+@media (min-width: 900px){
+  .topbar .langs{ flex:1 1 0; justify-content:flex-end; }
+}
