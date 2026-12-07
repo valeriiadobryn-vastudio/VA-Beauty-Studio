@@ -83,8 +83,8 @@
 {{redirect_script}}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Lora:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,300..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=15" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Lora:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,300..700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Lora:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,300..700&display=swap"></noscript>
+  <link rel="stylesheet" href="/css/style.css?v=16" />
 {{ga_snippet}}
 </head>
 
@@ -146,7 +146,7 @@
              <div class="svc-viewport" id="svcViewport">
              <div class="svc-track" id="svcTrack">
                <article class="svc-card">
-                 <img class="svc-img" src="/img/ai-manicura.jpg" width="600" height="600" decoding="async" alt="{{svc1_title}}">
+                 <img class="svc-img" src="/img/ai-manicura-400.jpg" srcset="/img/ai-manicura-400.jpg 400w, /img/ai-manicura.jpg 700w" sizes="(max-width: 899px) 46vw, 300px" width="600" height="600" decoding="async" alt="{{svc1_title}}">
                  <h3 class="svc-title">{{svc1_title}}</h3>
                  <div class="svc-price">{{svc1_price}}</div>
                  <ul class="svc-list">{{svc1_list}}</ul>
@@ -154,7 +154,7 @@
                  <a class="svc-more" href="{{sp_link_manicure}}">{{sp_manicure_h1}} ›</a>
                </article>
                <article class="svc-card">
-                 <img class="svc-img" src="/img/ai-pedicura.jpg" width="600" height="600" decoding="async" alt="{{svc2_title}}">
+                 <img class="svc-img" src="/img/ai-pedicura-400.jpg" srcset="/img/ai-pedicura-400.jpg 400w, /img/ai-pedicura.jpg 700w" sizes="(max-width: 899px) 46vw, 300px" width="600" height="600" decoding="async" alt="{{svc2_title}}">
                  <h3 class="svc-title">{{svc2_title}}</h3>
                  <div class="svc-price">{{svc2_price}}</div>
                  <ul class="svc-list">{{svc2_list}}</ul>
@@ -162,7 +162,7 @@
                  <a class="svc-more" href="{{sp_link_pedicure}}">{{sp_pedicure_h1}} ›</a>
                </article>
                <article class="svc-card">
-                 <img class="svc-img" src="/img/work-unas-rojas.jpg" width="600" height="600" loading="lazy" decoding="async" alt="{{svc3_title}}">
+                 <img class="svc-img" src="/img/work-unas-rojas-400.jpg" srcset="/img/work-unas-rojas-400.jpg 400w, /img/work-unas-rojas.jpg 700w" sizes="(max-width: 899px) 46vw, 300px" width="600" height="600" loading="lazy" decoding="async" alt="{{svc3_title}}">
                  <h3 class="svc-title">{{svc3_title}}</h3>
                  <div class="svc-price">{{svc3_price}}</div>
                  <ul class="svc-list">{{svc3_list}}</ul>
@@ -170,7 +170,7 @@
                  <a class="svc-more" href="{{sp_link_extensions}}">{{sp_extensions_h1}} ›</a>
                </article>
                <article class="svc-card">
-                 <img class="svc-img" src="/img/ai-retirada.jpg" width="600" height="600" loading="lazy" decoding="async" alt="{{svc4_title}}">
+                 <img class="svc-img" src="/img/ai-retirada-400.jpg" srcset="/img/ai-retirada-400.jpg 400w, /img/ai-retirada.jpg 700w" sizes="(max-width: 899px) 46vw, 300px" width="600" height="600" loading="lazy" decoding="async" alt="{{svc4_title}}">
                  <h3 class="svc-title">{{svc4_title}}</h3>
                  <div class="svc-price">{{svc4_price}}</div>
                  <ul class="svc-list">{{svc4_list}}</ul>
@@ -178,7 +178,7 @@
                  <span class="svc-more svc-more--empty" aria-hidden="true"></span>
                </article>
                <article class="svc-card">
-                 <img class="svc-img" src="/img/work-extras.jpg" width="600" height="600" loading="lazy" decoding="async" alt="{{svc10_title}}">
+                 <img class="svc-img" src="/img/work-extras-400.jpg" srcset="/img/work-extras-400.jpg 400w, /img/work-extras.jpg 600w" sizes="(max-width: 899px) 46vw, 300px" width="600" height="600" loading="lazy" decoding="async" alt="{{svc10_title}}">
                  <h3 class="svc-title">{{svc10_title}}</h3>
                  <div class="svc-price">{{svc10_price}}</div>
                  <ul class="svc-list">{{svc10_list}}</ul>
@@ -186,7 +186,7 @@
                  <span class="svc-more svc-more--empty" aria-hidden="true"></span>
                </article>
                <article class="svc-card">
-                 <img class="svc-img" src="/img/lifting.jpg" width="600" height="600" loading="lazy" decoding="async" alt="{{svc5_title}}">
+                 <img class="svc-img" src="/img/lifting-400.jpg" srcset="/img/lifting-400.jpg 400w, /img/lifting.jpg 600w" sizes="(max-width: 899px) 46vw, 300px" width="600" height="600" loading="lazy" decoding="async" alt="{{svc5_title}}">
                  <h3 class="svc-title">{{svc5_title}}</h3>
                  <div class="svc-price">{{svc5_price}}</div>
                  <ul class="svc-list">{{svc5_list}}</ul>
@@ -194,7 +194,7 @@
                  <a class="svc-more" href="{{sp_link_facial}}">{{sp_facial_h1}} ›</a>
                </article>
                <article class="svc-card">
-                 <img class="svc-img" src="/img/hidratacion.jpg" width="600" height="600" loading="lazy" decoding="async" alt="{{svc6_title}}">
+                 <img class="svc-img" src="/img/hidratacion-400.jpg" srcset="/img/hidratacion-400.jpg 400w, /img/hidratacion.jpg 600w" sizes="(max-width: 899px) 46vw, 300px" width="600" height="600" loading="lazy" decoding="async" alt="{{svc6_title}}">
                  <h3 class="svc-title">{{svc6_title}}</h3>
                  <div class="svc-price">{{svc6_price}}</div>
                  <ul class="svc-list">{{svc6_list}}</ul>
@@ -202,7 +202,7 @@
                  <a class="svc-more" href="{{sp_link_facial}}">{{sp_facial_h1}} ›</a>
                </article>
                <article class="svc-card">
-                 <img class="svc-img" src="/img/limpieza.jpg" width="600" height="600" loading="lazy" decoding="async" alt="{{svc7_title}}">
+                 <img class="svc-img" src="/img/limpieza-400.jpg" srcset="/img/limpieza-400.jpg 400w, /img/limpieza.jpg 600w" sizes="(max-width: 899px) 46vw, 300px" width="600" height="600" loading="lazy" decoding="async" alt="{{svc7_title}}">
                  <h3 class="svc-title">{{svc7_title}}</h3>
                  <div class="svc-price">{{svc7_price}}</div>
                  <ul class="svc-list">{{svc7_list}}</ul>
@@ -210,7 +210,7 @@
                  <a class="svc-more" href="{{sp_link_facial}}">{{sp_facial_h1}} ›</a>
                </article>
                <article class="svc-card">
-                 <img class="svc-img" src="/img/laser.jpg" width="600" height="600" loading="lazy" decoding="async" alt="{{svc8_title}}">
+                 <img class="svc-img" src="/img/laser-400.jpg" srcset="/img/laser-400.jpg 400w, /img/laser.jpg 600w" sizes="(max-width: 899px) 46vw, 300px" width="600" height="600" loading="lazy" decoding="async" alt="{{svc8_title}}">
                  <h3 class="svc-title">{{svc8_title}}</h3>
                  <div class="svc-price">{{svc8_price}}</div>
                  <ul class="svc-list">{{svc8_list}}</ul>
