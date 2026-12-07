@@ -89,7 +89,42 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Lora:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Lora:wght@400;500;600;700&display=swap"></noscript>
   <link rel="stylesheet" href="/css/style.css?v=16" />
-
+  <!-- Google tag (Tag Manager or GA4) with Consent Mode v2: analytics cookies only after "Accept"; before that only cookieless pings -->
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  (function () {
+    var KEY = "va_consent", c = null;
+    try { c = localStorage.getItem(KEY); } catch (e) {}
+    gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+      analytics_storage: c === "granted" ? "granted" : "denied", wait_for_update: 500 });
+    gtag("js", new Date());
+    dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+    var T = {"text":"We use Google Analytics to count visits and improve the site. Analytics cookies are only set if you accept.","accept":"Accept","reject":"Reject","more":"More info","settings":"Cookie settings"};
+    function save(v) {
+      try { localStorage.setItem(KEY, v); } catch (e) {}
+      gtag("consent", "update", { analytics_storage: v });
+      var b = document.getElementById("cookie-banner"); if (b) b.remove();
+    }
+    function show() {
+      if (document.getElementById("cookie-banner")) return;
+      var d = document.createElement("div");
+      d.id = "cookie-banner"; d.className = "cookie-banner"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Cookies");
+      d.innerHTML = '<p>' + T.text + ' <a href="/legal.html#cookies">' + T.more + '</a></p>' +
+        '<div class="cookie-btns"><button type="button" data-c="denied">' + T.reject + '</button><button type="button" data-c="granted">' + T.accept + '</button></div>';
+      d.addEventListener("click", function (e) { var v = e.target.getAttribute && e.target.getAttribute("data-c"); if (v) save(v); });
+      document.body.appendChild(d);
+    }
+    document.addEventListener("DOMContentLoaded", function () {
+      if (c !== "granted" && c !== "denied") show();
+      document.querySelectorAll("[data-cookie-settings]").forEach(function (x) { x.addEventListener("click", function (e) { e.preventDefault(); show(); }); });
+      var f = document.querySelector(".site-footer");
+      if (f) { var a = document.createElement("a"); a.href = "#"; a.textContent = T.settings;
+        a.addEventListener("click", function (e) { e.preventDefault(); show(); }); f.appendChild(a); }
+    });
+  })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T8ZKVXVX"></script>
 </head>
 
 <body>

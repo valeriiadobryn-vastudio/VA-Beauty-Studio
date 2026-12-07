@@ -11,7 +11,42 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Lora:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Lora:wght@400;500;600;700&display=swap"></noscript>
   <link rel="stylesheet" href="/css/style.css?v=16" />
-
+  <!-- Google tag (Tag Manager or GA4) with Consent Mode v2: analytics cookies only after "Accept"; before that only cookieless pings -->
+  <script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  (function () {
+    var KEY = "va_consent", c = null;
+    try { c = localStorage.getItem(KEY); } catch (e) {}
+    gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+      analytics_storage: c === "granted" ? "granted" : "denied", wait_for_update: 500 });
+    gtag("js", new Date());
+    dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+    var T = {"text":"Usamos Google Analytics para contar las visitas y mejorar la web. Las cookies de análisis solo se instalan si las aceptas.","accept":"Aceptar","reject":"Rechazar","more":"Más información","settings":"Configurar cookies"};
+    function save(v) {
+      try { localStorage.setItem(KEY, v); } catch (e) {}
+      gtag("consent", "update", { analytics_storage: v });
+      var b = document.getElementById("cookie-banner"); if (b) b.remove();
+    }
+    function show() {
+      if (document.getElementById("cookie-banner")) return;
+      var d = document.createElement("div");
+      d.id = "cookie-banner"; d.className = "cookie-banner"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Cookies");
+      d.innerHTML = '<p>' + T.text + ' <a href="/legal.html#cookies">' + T.more + '</a></p>' +
+        '<div class="cookie-btns"><button type="button" data-c="denied">' + T.reject + '</button><button type="button" data-c="granted">' + T.accept + '</button></div>';
+      d.addEventListener("click", function (e) { var v = e.target.getAttribute && e.target.getAttribute("data-c"); if (v) save(v); });
+      document.body.appendChild(d);
+    }
+    document.addEventListener("DOMContentLoaded", function () {
+      if (c !== "granted" && c !== "denied") show();
+      document.querySelectorAll("[data-cookie-settings]").forEach(function (x) { x.addEventListener("click", function (e) { e.preventDefault(); show(); }); });
+      var f = document.querySelector(".site-footer");
+      if (f) { var a = document.createElement("a"); a.href = "#"; a.textContent = T.settings;
+        a.addEventListener("click", function (e) { e.preventDefault(); show(); }); f.appendChild(a); }
+    });
+  })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T8ZKVXVX"></script>
 </head>
 <body>
   <header class="topbar">
@@ -56,9 +91,9 @@
 
     <h2 id="cookies">3. Cookies y servicios externos</h2>
     <ul>
-      <li>Esta web <b>no utiliza cookies propias</b> de análisis ni de publicidad.</li>
+      <li>Esta web <b>no utiliza cookies de publicidad</b>. Solo usa cookies de análisis de Google Analytics <b>si las aceptas</b> en el aviso de cookies.</li>
       <li>Guardamos en tu navegador (almacenamiento local) solo el <b>idioma</b> que eliges, para mostrarte la web en ese idioma. Es un dato técnico necesario.</li>
-      
+      <li><b>Google Analytics</b> (Google Ireland Ltd., cargado mediante Google Tag Manager): si pulsas «Aceptar», instala cookies de análisis (_ga, _ga_*, duración máxima 2 años) para contar las visitas de forma agregada. Si pulsas «Rechazar», no se instalan cookies y Google solo recibe señales técnicas sin cookies (modo de consentimiento de Google), sin identificarte. Puedes cambiar tu elección en cualquier momento: <a href="#" data-cookie-settings>Configurar cookies</a>. Base legal: tu consentimiento (art. 22.2 LSSI y art. 6.1.a RGPD).</li>
       <li><b>Google Maps</b> solo se carga si pulsas «Mapa interactivo» o sobre la imagen del mapa (la imagen es estática, de OpenStreetMap, y no usa cookies). A partir de ese momento Google puede utilizar cookies según su propia política.</li>
       <li>Las <b>fotos de Instagram</b> se muestran mediante el servicio Behold (behold.so) y las <b>tipografías</b> se cargan desde Google Fonts. Estos servidores reciben, como cualquier servidor web, la dirección IP de tu navegador.</li>
     </ul>

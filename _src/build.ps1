@@ -58,7 +58,9 @@ $gaTpl = Read-Text (Join-Path $src 'ga-snippet.html')
 function GaSnippet($v) {
   if (-not $gaId) { return '' }
   $txt = [ordered]@{ text=$v['ck_text']; accept=$v['ck_accept']; reject=$v['ck_reject']; more=$v['ck_more']; settings=$v['ck_settings'] } | ConvertTo-Json -Compress
-  $gaTpl.Replace('__GA__', $gaId).Replace('__TXT__', $txt).TrimEnd()
+  if ($gaId -like 'GTM-*') { $lib = 'gtm.js'; $start = 'dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });' }
+  else { $lib = 'gtag/js'; $start = 'gtag("config", "' + $gaId + '");' }
+  $gaTpl.Replace('__START__', $start).Replace('__LIB__', $lib).Replace('__GA__', $gaId).Replace('__TXT__', $txt).TrimEnd()
 }
 function PLinks($l) { "<a href=`"$(PPath $l 'prices')`">$($xPages.prices.$l.nav)</a> <a href=`"$(PPath $l 'gift')`">$($xPages.gift.$l.nav)</a>" }
 
@@ -257,9 +259,18 @@ $legalVars = @{ 'legal_date' = (Get-Date -Format 'dd/MM/yyyy') }
 foreach ($p in $config.PSObject.Properties) { $legalVars[$p.Name] = $p.Value }
 $legalVars['ga_snippet'] = GaSnippet $allVars['es']
 $legalVars['legal_cookies_own'] = if ($gaId) { 'Esta web <b>no utiliza cookies de publicidad</b>. Solo usa cookies de análisis de Google Analytics <b>si las aceptas</b> en el aviso de cookies.' } else { 'Esta web <b>no utiliza cookies propias</b> de análisis ni de publicidad.' }
-$legalVars['legal_ga'] = if ($gaId) { '<li><b>Google Analytics</b> (Google Ireland Ltd.): si pulsas «Aceptar», instala cookies de análisis (_ga, _ga_*, duración máxima 2 años) para contar las visitas de forma agregada. Si pulsas «Rechazar», no se instalan cookies y Google solo recibe señales técnicas sin cookies (modo de consentimiento de Google), sin identificarte. Puedes cambiar tu elección en cualquier momento: <a href="#" data-cookie-settings>Configurar cookies</a>. Base legal: tu consentimiento (art. 22.2 LSSI y art. 6.1.a RGPD).</li>' } else { '' }
+$legalVars['legal_ga'] = if ($gaId) { '<li><b>Google Analytics</b> (Google Ireland Ltd., cargado mediante Google Tag Manager): si pulsas «Aceptar», instala cookies de análisis (_ga, _ga_*, duración máxima 2 años) para contar las visitas de forma agregada. Si pulsas «Rechazar», no se instalan cookies y Google solo recibe señales técnicas sin cookies (modo de consentimiento de Google), sin identificarte. Puedes cambiar tu elección en cualquier momento: <a href="#" data-cookie-settings>Configurar cookies</a>. Base legal: tu consentimiento (art. 22.2 LSSI y art. 6.1.a RGPD).</li>' } else { '' }
 Write-Text (Join-Path $root 'legal.html') (Fill (Read-Text (Join-Path $src 'legal-template.html')) $legalVars 'legal')
 "built /legal.html"
+
+# 404 page is hand-made: keep its Google tag block (between markers) in sync
+$p404 = Join-Path $root '404.html'
+$h404 = Read-Text $p404
+$ga404 = "<!--ga-->`n" + (GaSnippet $allVars['es']) + "`n  <!--/ga-->"
+if ($h404 -match '(?s)<!--ga-->.*?<!--/ga-->') { $h404 = [regex]::Replace($h404, '(?s)<!--ga-->.*?<!--/ga-->', { param($m) $ga404 }) }
+else { $h404 = $h404.Replace('</head>', "  $ga404`n</head>") }
+Write-Text $p404 $h404
+"updated /404.html tag"
 if ($config.owner_nie -notmatch '^[XYZ]\d{7}[A-Z]$') { Write-Warning "owner_nie is not a confirmed NIE yet - do not publish legal.html" }
 
 # sitemap.xml with language alternates
