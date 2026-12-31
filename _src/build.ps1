@@ -159,6 +159,11 @@ foreach ($svc in $services) {
     $v['sp_list']        = if ($svc.multi) { ($svc.multi | ForEach-Object { "<li><b>$($v["svc$($_)_title"])</b> · $($v["svc$($_)_price"])<ul>$($v["svc$($_)_list"])</ul></li>" }) -join '' } else { $v["svc$($svc.n)_list"] }
     $v['sp_fq1'] = $v[$svc.fq];  $v['sp_fa1'] = $v[$svc.fa]
     $v['sp_fq2'] = $v[$svc.fq2]; $v['sp_fa2'] = $v[$svc.fa2]
+    # Optional longer text and extra questions (<lang>-svcextra.json)
+    $exFaq = @(); if ($v.ContainsKey("sp_$($id)_faq")) { $exFaq = @($v["sp_$($id)_faq"]) }
+    $v['sp_extra'] = if ($v.ContainsKey("sp_$($id)_extra")) { "`n`n    <section class=`"guide-body sp-extra`">" + $v["sp_$($id)_extra"] + '</section>' } else { '' }
+    $v['sp_faq_extra'] = ($exFaq | ForEach-Object { "`n      <details><summary>$($_[0])</summary><p>$($_[1])</p></details>" }) -join ''
+    $v['sp_faq_ld_extra'] = ($exFaq | ForEach-Object { ",`n          { `"@type`": `"Question`", `"name`": `"$($_[0])`", `"acceptedAnswer`": { `"@type`": `"Answer`", `"text`": `"$($_[1])`" } }" }) -join ''
     $v['sp_links'] = (($services | Where-Object { $_.id -ne $id } | ForEach-Object {
       "        <li><a href=`"$(SvcPath $lang $_.id)`">$($v["sp_$($_.id)_h1"])</a></li>" }) +
       "        <li><a href=`"$($v['path'])#services`">$($v['services_heading'])</a></li>" +

@@ -60,7 +60,7 @@
         "@type": "FAQPage",
         "mainEntity": [
           { "@type": "Question", "name": "{{sp_fq1}}", "acceptedAnswer": { "@type": "Answer", "text": "{{sp_fa1}}" } },
-          { "@type": "Question", "name": "{{sp_fq2}}", "acceptedAnswer": { "@type": "Answer", "text": "{{sp_fa2}}" } }
+          { "@type": "Question", "name": "{{sp_fq2}}", "acceptedAnswer": { "@type": "Answer", "text": "{{sp_fa2}}" } }{{sp_faq_ld_extra}}
         ]
       }
     ]
@@ -69,7 +69,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Lora:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Lora:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="/css/style.css?v=20" />
+  <link rel="stylesheet" href="/css/style.css?v=21" />
 {{ga_snippet}}
 </head>
 
@@ -117,12 +117,12 @@
         <ul class="svc-list">{{sp_list}}</ul>
         <a class="svc-book" href="{{path}}?book={{sp_service_url}}">{{book_this}}</a>
       </div>
-    </section>
+    </section>{{sp_extra}}
 
     <section class="faq" id="faq">
       <h2 class="faq-title">{{faq_title}}</h2>
       <details open><summary>{{sp_fq1}}</summary><p>{{sp_fa1}}</p></details>
-      <details><summary>{{sp_fq2}}</summary><p>{{sp_fa2}}</p></details>
+      <details><summary>{{sp_fq2}}</summary><p>{{sp_fa2}}</p></details>{{sp_faq_extra}}
     </section>
 
     <section class="sp-other">
